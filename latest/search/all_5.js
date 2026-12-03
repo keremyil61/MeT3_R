@@ -30,12 +30,13 @@ var searchData=
   ['encoder_5fdriver_5fis_5finitialized_27',['encoder_driver_is_initialized',['../encoder__driver_8c.html#a1749601e6e34dee1634278493decabe2',1,'encoder_driver.c']]],
   ['encoder_5fpcnt_5fhigh_5flimit_28',['ENCODER_PCNT_HIGH_LIMIT',['../encoder__driver_8c.html#a92652a0a72e3707f17b9b29a250200b8',1,'encoder_driver.c']]],
   ['encoder_5fpcnt_5flow_5flimit_29',['ENCODER_PCNT_LOW_LIMIT',['../encoder__driver_8c.html#a26d7fb8b06955a4c96a0d8b7c44f0aa6',1,'encoder_driver.c']]],
-  ['esp32_30',['Mobiler Ausbildungsroboter ESP32',['../index.html',1,'']]],
-  ['esp32_20udp_20telemetry_20command_20interface_31',['Host side ESP32 UDP telemetry/command interface',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md0',1,'']]],
-  ['esp32_5fconfig_20json_32',['Config file (&lt;span class=&quot;tt&quot;&gt;esp32_config.json&lt;/span&gt;)',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md2',1,'']]],
-  ['esp32_5fhost_33',['esp32_host',['../classudp__core_1_1UdpClient.html#aae2a41eea69a1525f204dc6b0091b14d',1,'udp_core::UdpClient']]],
-  ['event_5fgroup_34',['event_group',['../pi__controller_8c.html#a729bc9c4006e68fecea92342c3c3700b',1,'event_group:&#160;pi_controller.c'],['../position__controller__diff__drive_8c.html#a729bc9c4006e68fecea92342c3c3700b',1,'event_group:&#160;position_controller_diff_drive.c']]],
-  ['event_5fqueue_5flength_35',['event_queue_length',['../structsafety__system__config__t.html#a44f1e2f73ba295dd6c9f04fc0f8df50b',1,'safety_system_config_t']]],
-  ['events_36',['events',['../namespaceapp.html#ade509b07f1df45730d31589b81a26efb',1,'app']]],
-  ['events_20and_20safety_20levels_37',['C. Changing safety events and safety levels',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md9',1,'']]]
+  ['encoder_5fread_5fperiod_5fms_30',['ENCODER_READ_PERIOD_MS',['../control__system_8c.html#a8fc1b7fbb21d3a17068fb42578d497b0',1,'control_system.c']]],
+  ['esp32_31',['Mobiler Ausbildungsroboter ESP32',['../index.html',1,'']]],
+  ['esp32_20udp_20telemetry_20command_20interface_32',['Host side ESP32 UDP telemetry/command interface',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md0',1,'']]],
+  ['esp32_5fconfig_20json_33',['Config file (&lt;span class=&quot;tt&quot;&gt;esp32_config.json&lt;/span&gt;)',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md2',1,'']]],
+  ['esp32_5fhost_34',['esp32_host',['../classudp__core_1_1UdpClient.html#aae2a41eea69a1525f204dc6b0091b14d',1,'udp_core::UdpClient']]],
+  ['event_5fgroup_35',['event_group',['../pi__controller_8c.html#a729bc9c4006e68fecea92342c3c3700b',1,'event_group:&#160;pi_controller.c'],['../position__controller__diff__drive_8c.html#a729bc9c4006e68fecea92342c3c3700b',1,'event_group:&#160;position_controller_diff_drive.c']]],
+  ['event_5fqueue_5flength_36',['event_queue_length',['../structsafety__system__config__t.html#a44f1e2f73ba295dd6c9f04fc0f8df50b',1,'safety_system_config_t']]],
+  ['events_37',['events',['../namespaceapp.html#ade509b07f1df45730d31589b81a26efb',1,'app']]],
+  ['events_20and_20safety_20levels_38',['C. Changing safety events and safety levels',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md9',1,'']]]
 ];

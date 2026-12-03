@@ -8,5 +8,6 @@ var searchData=
   ['encoder_5fdriver_5fenc_5fb_5fppr_5',['ENCODER_DRIVER_ENC_B_PPR',['../config_8h.html#a38b03590d3f9b4ec18a7cd0b2c3d640d',1,'config.h']]],
   ['encoder_5fdriver_5finitialized_5fbit_6',['ENCODER_DRIVER_INITIALIZED_BIT',['../encoder__driver_8c.html#a8ee74c80949d40b199b08dba7cd0e5b0',1,'encoder_driver.c']]],
   ['encoder_5fpcnt_5fhigh_5flimit_7',['ENCODER_PCNT_HIGH_LIMIT',['../encoder__driver_8c.html#a92652a0a72e3707f17b9b29a250200b8',1,'encoder_driver.c']]],
-  ['encoder_5fpcnt_5flow_5flimit_8',['ENCODER_PCNT_LOW_LIMIT',['../encoder__driver_8c.html#a26d7fb8b06955a4c96a0d8b7c44f0aa6',1,'encoder_driver.c']]]
+  ['encoder_5fpcnt_5flow_5flimit_8',['ENCODER_PCNT_LOW_LIMIT',['../encoder__driver_8c.html#a26d7fb8b06955a4c96a0d8b7c44f0aa6',1,'encoder_driver.c']]],
+  ['encoder_5fread_5fperiod_5fms_9',['ENCODER_READ_PERIOD_MS',['../control__system_8c.html#a8fc1b7fbb21d3a17068fb42578d497b0',1,'control_system.c']]]
 ];
