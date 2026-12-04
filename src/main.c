@@ -63,6 +63,31 @@ void app_main()
     };
     ESP_ERROR_CHECK(udp_interface_init(&udp_config));
 
+    // Motor parameters, index 0: left motor (A), index 1: right motor (B)
+    // static: the motor model only stores a pointer to this array
+    static const motor_model_params_t motor_params[2] = {
+        {
+            .transmission_ratio = MOTOR_MODEL_TRANSMISSION_RATIO,
+            .armature_resistance = MOTOR_MODEL_ARMATURE_RESISTANCE,
+            .motor_constant = MOTOR_MODEL_MOTOR_CONSTANT,
+            .max_torque_intermittent = MOTOR_MODEL_MAX_TORQUE,
+            .max_velocity = MOTOR_MODEL_MAX_VELOCITY,
+            .invert_direction = MOTOR_MODEL_INVERT_LEFT,
+        },
+        {
+            .transmission_ratio = MOTOR_MODEL_TRANSMISSION_RATIO,
+            .armature_resistance = MOTOR_MODEL_ARMATURE_RESISTANCE,
+            .motor_constant = MOTOR_MODEL_MOTOR_CONSTANT,
+            .max_torque_intermittent = MOTOR_MODEL_MAX_TORQUE,
+            .max_velocity = MOTOR_MODEL_MAX_VELOCITY,
+            .invert_direction = MOTOR_MODEL_INVERT_RIGHT,
+        },
+    };
+
+    // Mass matrix for the PD controller (P02: only the right wheel is controlled -> 1x1)
+    // Test on the bench with the wheels in the air -> effective mass of a free wheel, not the robot mass
+    static const float pd_mass_matrix[1] = {WHEEL_MASS_IN_AIR};
+
     const control_system_config_t control_config = {
         .task_period_ms = CONTROL_SYSTEM_TASK_PERIOD_MS,
         .encoder_config = {
@@ -74,7 +99,19 @@ void app_main()
             .min_bus_voltage = MOTOR_DRIVER_MIN_BUS_VOLTAGE,
             .motor_A_free_spin = MOTOR_DRIVER_MOTOR_A_FREE_SPIN,
             .motor_B_free_spin = MOTOR_DRIVER_MOTOR_B_FREE_SPIN,
-        }
+        },
+        .motor_model_config = {
+            .dt = CONTROL_SYSTEM_TASK_PERIOD_S,
+            .params = motor_params,
+            .nr_of_motors = 2,
+        },
+        .pd_config = {
+            .dt = CONTROL_SYSTEM_TASK_PERIOD_S,
+            .kp = PD_CONTROLLER_KP,
+            .kd = PD_CONTROLLER_KD,
+            .M = pd_mass_matrix,
+            .dim = 1,
+        },
     };
     ESP_ERROR_CHECK(control_system_init(&control_config));
 

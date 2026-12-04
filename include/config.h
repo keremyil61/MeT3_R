@@ -35,8 +35,38 @@
 // Motor driver configuration constants
 #define MOTOR_DRIVER_BUS_VOLTAGE_UPDATE_PERIOD_MS 10000 /**< Bus voltage update period [ms] */
 #define MOTOR_DRIVER_MIN_BUS_VOLTAGE 5.0f               /**< Minimum bus voltage [V] */
-#define MOTOR_DRIVER_MOTOR_A_FREE_SPIN false            /**< Motor A free spin configuration */
+#define MOTOR_DRIVER_MOTOR_A_FREE_SPIN true             /**< Motor A free spin configuration */
 #define MOTOR_DRIVER_MOTOR_B_FREE_SPIN false            /**< Motor B free spin configuration */
+
+// Motor model configuration constants (P02)
+// Motor: Faulhaber 2619 S 006 SR with gearhead 33:1 and encoder IE2-16 (data sheet values, SI units)
+#define MOTOR_MODEL_GEAR_RATIO 33.0f                                                       /**< Gear ratio motor shaft : wheel [-] */
+#define MOTOR_MODEL_WHEEL_RADIUS 0.040f                                                    /**< Wheel radius [m] (diameter 80 mm) */
+#define MOTOR_MODEL_TRANSMISSION_RATIO (MOTOR_MODEL_GEAR_RATIO / MOTOR_MODEL_WHEEL_RADIUS) /**< Motor shaft angle per wheel travel [1/m] = 825 1/m */
+#define MOTOR_MODEL_ARMATURE_RESISTANCE 8.2f                                               /**< Terminal resistance [Ohm] */
+#define MOTOR_MODEL_MOTOR_CONSTANT 8.59e-3f                                                /**< Torque constant [Nm/A] (8.59 mNm/A) */
+#define MOTOR_MODEL_MAX_TORQUE (0.100f / MOTOR_MODEL_GEAR_RATIO)                           /**< Max. intermittent torque at the motor shaft [Nm] (100 mNm at the gearhead output / 33) */
+#define MOTOR_MODEL_MAX_VELOCITY (6600.0f * 2.0f * 3.14159265f / 60.0f)                    /**< No-load speed of the motor shaft [rad/s] (6600 rpm) */
+#define MOTOR_MODEL_INVERT_LEFT true                                                       /**< Invert direction of the left motor (A): mounted mirrored */
+#define MOTOR_MODEL_INVERT_RIGHT false                                                     /**< Invert direction of the right motor (B) */
+
+// Robot configuration constants
+#define ROBOT_MASS 1.0f                          /**< Total mass of the robot [kg] (weighed, approx.) */
+#define ROBOT_MASS_PER_WHEEL (ROBOT_MASS / 2.0f) /**< Mass carried by one wheel [kg] */
+#define ROBOT_WHEEL_DISTANCE 0.155f              /**< Distance between the wheel centres [m] (145 mm inside + 10 mm wheel width) */
+
+// Effective mass of one wheel turning freely in the air (P02/P03 tests on the bench)
+// Rotor inertia reflected to the wheel: m = J * i^2 = 6.8e-8 kgm^2 * 825^2 1/m^2 = 0.046 kg, plus approx. 0.02 kg for wheel and gearhead
+#define MOTOR_MODEL_ROTOR_INERTIA 6.8e-8f                                                                         /**< Rotor inertia [kg*m^2] (0.68 gcm^2) */
+#define WHEEL_MASS_IN_AIR (MOTOR_MODEL_ROTOR_INERTIA * MOTOR_MODEL_TRANSMISSION_RATIO * MOTOR_MODEL_TRANSMISSION_RATIO + 0.02f) /**< Effective mass of a free wheel [kg], approx. 0.066 kg */
+
+// Controller design (Skript Def. 2.7.5): omega_0 = f_task / (4.6 * D), D = 0.7
+#define CONTROLLER_DAMPING 0.7f                                                                    /**< Damping ratio D [-] */
+#define CONTROLLER_OMEGA_0 ((1000.0f / CONTROL_SYSTEM_TASK_PERIOD_MS) / (4.6f * CONTROLLER_DAMPING)) /**< Natural frequency [rad/s], 62.1 rad/s at 5 ms */
+
+// PD position controller configuration constants (P02), cascaded kinematic form
+#define PD_CONTROLLER_KP (CONTROLLER_OMEGA_0 / (2.0f * CONTROLLER_DAMPING)) /**< kp = omega_0 / (2 D) = 44.4 [1/s] */
+#define PD_CONTROLLER_KD (2.0f * CONTROLLER_DAMPING * CONTROLLER_OMEGA_0)  /**< kd = 2 D omega_0 = 87.0 [1/s] */
 
 // Control system configuration constants
 #define CONTROL_SYSTEM_TASK_PERIOD_MS 5                                               /**< Control system task period [ms] */

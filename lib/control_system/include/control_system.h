@@ -27,6 +27,8 @@
 #include <stdint.h>
 #include "encoder_driver.h"
 #include "motor_driver.h"
+#include "motor_model.h"
+#include "pd_controller.h"
 /* Add other necessary includes here */
 
 /**
@@ -37,6 +39,8 @@ typedef struct
     uint32_t task_period_ms;                   /**< Control system task period in milliseconds */
     encoder_driver_config_t encoder_config;    /**< Configuration for the encoder driver */
     motor_driver_config_t motor_driver_config; /**< Configuration for the motor driver */
+    motor_model_config_t motor_model_config;   /**< Configuration for the motor model */
+    pd_controller_config_t pd_config;          /**< Configuration for the PD position controller */
     /* Add other configuration structures here */
 } control_system_config_t;
 
