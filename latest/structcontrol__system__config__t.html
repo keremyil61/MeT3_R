@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structcontrol_
 <div class="dynheader">
 Collaboration diagram for control_system_config_t:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structcontrol__system__config__t__coll__graph.svg" width="418" height="139"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="structcontrol__system__config__t__coll__graph.svg" width="100%" height="456"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -144,6 +144,8 @@ Data Fields</h2></td></tr>
 <tr class="memitem:a0ea2bb4bf3ac7c51139facc77b999976" id="r_a0ea2bb4bf3ac7c51139facc77b999976"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a0ea2bb4bf3ac7c51139facc77b999976">task_period_ms</a></td></tr>
 <tr class="memitem:a1d974d62b42fcb51921171bc3d553bd1" id="r_a1d974d62b42fcb51921171bc3d553bd1"><td class="memItemLeft"><a class="el" href="structencoder__driver__config__t.html">encoder_driver_config_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1d974d62b42fcb51921171bc3d553bd1">encoder_config</a></td></tr>
 <tr class="memitem:a102938c664ed89d2fa59bc6bc34f6d7a" id="r_a102938c664ed89d2fa59bc6bc34f6d7a"><td class="memItemLeft"><a class="el" href="structmotor__driver__config__t.html">motor_driver_config_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a102938c664ed89d2fa59bc6bc34f6d7a">motor_driver_config</a></td></tr>
+<tr class="memitem:a96352ad150f1e3de7b1abbed36369522" id="r_a96352ad150f1e3de7b1abbed36369522"><td class="memItemLeft"><a class="el" href="structmotor__model__config__t.html">motor_model_config_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a96352ad150f1e3de7b1abbed36369522">motor_model_config</a></td></tr>
+<tr class="memitem:a3494a2a9e8609bed32ce02c4258f4618" id="r_a3494a2a9e8609bed32ce02c4258f4618"><td class="memItemLeft"><a class="el" href="structpd__controller__config__t.html">pd_controller_config_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3494a2a9e8609bed32ce02c4258f4618">pd_config</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Control system configuration structure. </p>
@@ -175,6 +177,36 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Configuration for the motor driver </p>
+
+</div>
+</div>
+<a id="a96352ad150f1e3de7b1abbed36369522" name="a96352ad150f1e3de7b1abbed36369522"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96352ad150f1e3de7b1abbed36369522">&#9670;&#160;</a></span>motor_model_config</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structmotor__model__config__t.html">motor_model_config_t</a> motor_model_config</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configuration for the motor model </p>
+
+</div>
+</div>
+<a id="a3494a2a9e8609bed32ce02c4258f4618" name="a3494a2a9e8609bed32ce02c4258f4618"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3494a2a9e8609bed32ce02c4258f4618">&#9670;&#160;</a></span>pd_config</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structpd__controller__config__t.html">pd_controller_config_t</a> pd_config</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Configuration for the PD position controller </p>
 
 </div>
 </div>

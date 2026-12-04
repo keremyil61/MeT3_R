@@ -14,6 +14,6 @@ var searchData=
   ['_5fstats_5flock_11',['_stats_lock',['../classudp__core_1_1UdpClient.html#a1188298a41d37af357a8d381fcf06758',1,'udp_core::UdpClient']]],
   ['_5fsubscribers_12',['_subscribers',['../namespaceapp.html#a364c653fb800810e2dbc1c6a83cf8ee7',1,'app']]],
   ['_5fsubscribers_5flock_13',['_subscribers_lock',['../namespaceapp.html#a15e321737f4264ee4f576be44edfe62e',1,'app']]],
-  ['_5fxi_5fd_14',['_xi_d',['../position__controller__diff__drive_8c.html#a681745663aeef5c0865059388ce2a0ee',1,'position_controller_diff_drive.c']]],
-  ['_5fxi_5fd_5fmutex_15',['_xi_d_mutex',['../position__controller__diff__drive_8c.html#ab57d822ba69a6c82eb8d6be232f90c77',1,'position_controller_diff_drive.c']]]
+  ['_5fxi_5fd_14',['_xi_d',['../lib_2control__system_2src_2position__controller__diff__drive_8c.html#a681745663aeef5c0865059388ce2a0ee',1,'_xi_d:&#160;position_controller_diff_drive.c'],['../templates_2position__controller__diff__drive_8c.html#a681745663aeef5c0865059388ce2a0ee',1,'_xi_d:&#160;position_controller_diff_drive.c']]],
+  ['_5fxi_5fd_5fmutex_15',['_xi_d_mutex',['../lib_2control__system_2src_2position__controller__diff__drive_8c.html#ab57d822ba69a6c82eb8d6be232f90c77',1,'_xi_d_mutex:&#160;position_controller_diff_drive.c'],['../templates_2position__controller__diff__drive_8c.html#ab57d822ba69a6c82eb8d6be232f90c77',1,'_xi_d_mutex:&#160;position_controller_diff_drive.c']]]
 ];

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['m_0',['M',['../structpd__controller__config__t.html#a4560f8cccc1a1b939bd318fe04184ade',1,'pd_controller_config_t::M'],['../structpi__controller__config__t.html#a4560f8cccc1a1b939bd318fe04184ade',1,'pi_controller_config_t::M']]],
+  ['m_0',['M',['../structpd__controller__config__t.html#ab9d7cf63bf00281ec233f463fd4daf52',1,'pd_controller_config_t::M'],['../structpi__controller__config__t.html#ab9d7cf63bf00281ec233f463fd4daf52',1,'pi_controller_config_t::M']]],
   ['magic_1',['magic',['../structtelemetry__packet__t.html#a0be2c4e17f1375a30dc9fdd59122e7eb',1,'telemetry_packet_t::magic'],['../structcmd__header__t.html#a0be2c4e17f1375a30dc9fdd59122e7eb',1,'cmd_header_t::magic']]],
   ['max_5fangular_5fvelocity_2',['max_angular_velocity',['../structposition__controller__config__t.html#a49d2b2d3b0dce54995a4e9070f5e7605',1,'position_controller_config_t']]],
   ['max_5flinear_5fvelocity_5fx_3',['max_linear_velocity_x',['../structposition__controller__config__t.html#aa403d262b4107dab7b348eafd49435a1',1,'position_controller_config_t']]],
@@ -13,11 +13,12 @@ var searchData=
   ['motor_5fdriver_5fconfig_10',['motor_driver_config',['../structcontrol__system__config__t.html#a102938c664ed89d2fa59bc6bc34f6d7a',1,'control_system_config_t']]],
   ['motor_5fdriver_5fevent_5fgroup_11',['motor_driver_event_group',['../motor__driver_8c.html#a2551e3932da69152ab5bf09e0a615fdf',1,'motor_driver.c']]],
   ['motor_5fdriver_5fstate_12',['motor_driver_state',['../motor__driver_8c.html#aee866f49331b43d6eccd8c3f9409c05b',1,'motor_driver.c']]],
-  ['msg_5ftype_13',['msg_type',['../structtelemetry__packet__t.html#af95f620c0e85b634c0caee87127b12a8',1,'telemetry_packet_t::msg_type'],['../structcmd__header__t.html#af95f620c0e85b634c0caee87127b12a8',1,'cmd_header_t::msg_type']]],
-  ['msg_5ftype_5fcmd_5fremove_5fstep_14',['MSG_TYPE_CMD_REMOVE_STEP',['../namespaceudp__core.html#a6bdc2d634af973dacf59447f374ccd42',1,'udp_core']]],
-  ['msg_5ftype_5fcmd_5fsafety_15',['MSG_TYPE_CMD_SAFETY',['../namespaceudp__core.html#ab8da8539329f3f37cd42ecdb5b477abf',1,'udp_core']]],
-  ['msg_5ftype_5fcmd_5fwait_16',['MSG_TYPE_CMD_WAIT',['../namespaceudp__core.html#a3d9dc27988ecde84b94c37f095133d0f',1,'udp_core']]],
-  ['msg_5ftype_5fgoodbye_17',['MSG_TYPE_GOODBYE',['../namespaceudp__core.html#aa6695d48d09fd2d2d5639be9fdadec4e',1,'udp_core']]],
-  ['msg_5ftype_5fhello_18',['MSG_TYPE_HELLO',['../namespaceudp__core.html#adb2d2572e09e932a5116430cdb00a59a',1,'udp_core']]],
-  ['msg_5ftype_5ftelemetry_19',['MSG_TYPE_TELEMETRY',['../namespaceudp__core.html#af92dc2c7be5c0a84ce764bd1bf75e4df',1,'udp_core']]]
+  ['motor_5fmodel_5fconfig_13',['motor_model_config',['../structcontrol__system__config__t.html#a96352ad150f1e3de7b1abbed36369522',1,'control_system_config_t']]],
+  ['msg_5ftype_14',['msg_type',['../structtelemetry__packet__t.html#af95f620c0e85b634c0caee87127b12a8',1,'telemetry_packet_t::msg_type'],['../structcmd__header__t.html#af95f620c0e85b634c0caee87127b12a8',1,'cmd_header_t::msg_type']]],
+  ['msg_5ftype_5fcmd_5fremove_5fstep_15',['MSG_TYPE_CMD_REMOVE_STEP',['../namespaceudp__core.html#a6bdc2d634af973dacf59447f374ccd42',1,'udp_core']]],
+  ['msg_5ftype_5fcmd_5fsafety_16',['MSG_TYPE_CMD_SAFETY',['../namespaceudp__core.html#ab8da8539329f3f37cd42ecdb5b477abf',1,'udp_core']]],
+  ['msg_5ftype_5fcmd_5fwait_17',['MSG_TYPE_CMD_WAIT',['../namespaceudp__core.html#a3d9dc27988ecde84b94c37f095133d0f',1,'udp_core']]],
+  ['msg_5ftype_5fgoodbye_18',['MSG_TYPE_GOODBYE',['../namespaceudp__core.html#aa6695d48d09fd2d2d5639be9fdadec4e',1,'udp_core']]],
+  ['msg_5ftype_5fhello_19',['MSG_TYPE_HELLO',['../namespaceudp__core.html#adb2d2572e09e932a5116430cdb00a59a',1,'udp_core']]],
+  ['msg_5ftype_5ftelemetry_20',['MSG_TYPE_TELEMETRY',['../namespaceudp__core.html#af92dc2c7be5c0a84ce764bd1bf75e4df',1,'udp_core']]]
 ];

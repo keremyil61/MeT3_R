@@ -1,8 +1,6 @@
 var searchData=
 [
-  ['udp_5finterface_5finitialized_5fbit_0',['UDP_INTERFACE_INITIALIZED_BIT',['../udp__interface_8c.html#af1683b8eaacf1c0d74968fe6e96fbe22',1,'udp_interface.c']]],
-  ['upd_5finterface_5fhostname_1',['UPD_INTERFACE_HOSTNAME',['../config_8h.html#a364a227f3039720cb8547af8d1406d21',1,'config.h']]],
-  ['upd_5finterface_5ftask_5fperiod_5fms_2',['UPD_INTERFACE_TASK_PERIOD_MS',['../config_8h.html#a2223a5719614413027fa18b9c872272a',1,'config.h']]],
-  ['upd_5finterface_5ftelemetry_5fqueue_5flen_3',['UPD_INTERFACE_TELEMETRY_QUEUE_LEN',['../config_8h.html#a01aa1992ed840607b7ebbeb47f2d90eb',1,'config.h']]],
-  ['upd_5finterface_5fudp_5fport_4',['UPD_INTERFACE_UDP_PORT',['../config_8h.html#acfe55fc85c69d993b2e9af4e2a42a876',1,'config.h']]]
+  ['target_5faborted_5fbit_0',['TARGET_ABORTED_BIT',['../lib_2control__system_2src_2position__controller__diff__drive_8c.html#ad8a077d62364dad3dbc28d5afbca1819',1,'TARGET_ABORTED_BIT:&#160;position_controller_diff_drive.c'],['../templates_2position__controller__diff__drive_8c.html#ad8a077d62364dad3dbc28d5afbca1819',1,'TARGET_ABORTED_BIT:&#160;position_controller_diff_drive.c']]],
+  ['target_5freached_5fbit_1',['TARGET_REACHED_BIT',['../lib_2control__system_2src_2position__controller__diff__drive_8c.html#ad0fb848389abea26feb35dec22f6f462',1,'TARGET_REACHED_BIT:&#160;position_controller_diff_drive.c'],['../templates_2position__controller__diff__drive_8c.html#ad0fb848389abea26feb35dec22f6f462',1,'TARGET_REACHED_BIT:&#160;position_controller_diff_drive.c']]],
+  ['telemetry_5fperiod_5fms_2',['TELEMETRY_PERIOD_MS',['../control__system_8c.html#a3cba8d8c6b287b6e5a1d83d12fdd9ee3',1,'control_system.c']]]
 ];

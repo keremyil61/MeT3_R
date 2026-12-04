@@ -150,8 +150,26 @@ Macros</h2></td></tr>
 <tr class="memitem:a38b03590d3f9b4ec18a7cd0b2c3d640d" id="r_a38b03590d3f9b4ec18a7cd0b2c3d640d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a38b03590d3f9b4ec18a7cd0b2c3d640d">ENCODER_DRIVER_ENC_B_PPR</a>&#160;&#160;&#160;16.0f</td></tr>
 <tr class="memitem:afcfce035b095e74e2cd8aa2702dbf02c" id="r_afcfce035b095e74e2cd8aa2702dbf02c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#afcfce035b095e74e2cd8aa2702dbf02c">MOTOR_DRIVER_BUS_VOLTAGE_UPDATE_PERIOD_MS</a>&#160;&#160;&#160;10000</td></tr>
 <tr class="memitem:a253dda45b21fcba62e6ba4ff0de19725" id="r_a253dda45b21fcba62e6ba4ff0de19725"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a253dda45b21fcba62e6ba4ff0de19725">MOTOR_DRIVER_MIN_BUS_VOLTAGE</a>&#160;&#160;&#160;5.0f</td></tr>
-<tr class="memitem:a51813ee1361cac8fb192828e281863a1" id="r_a51813ee1361cac8fb192828e281863a1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a51813ee1361cac8fb192828e281863a1">MOTOR_DRIVER_MOTOR_A_FREE_SPIN</a>&#160;&#160;&#160;false</td></tr>
+<tr class="memitem:a51813ee1361cac8fb192828e281863a1" id="r_a51813ee1361cac8fb192828e281863a1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a51813ee1361cac8fb192828e281863a1">MOTOR_DRIVER_MOTOR_A_FREE_SPIN</a>&#160;&#160;&#160;true</td></tr>
 <tr class="memitem:a5b3d085f860203a6bdc6b2e258a4b901" id="r_a5b3d085f860203a6bdc6b2e258a4b901"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5b3d085f860203a6bdc6b2e258a4b901">MOTOR_DRIVER_MOTOR_B_FREE_SPIN</a>&#160;&#160;&#160;false</td></tr>
+<tr class="memitem:aca332929efaff6d36eed015679f14368" id="r_aca332929efaff6d36eed015679f14368"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aca332929efaff6d36eed015679f14368">MOTOR_MODEL_GEAR_RATIO</a>&#160;&#160;&#160;33.0f</td></tr>
+<tr class="memitem:a2f690e0928ff69f8cb3743c566fd5394" id="r_a2f690e0928ff69f8cb3743c566fd5394"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2f690e0928ff69f8cb3743c566fd5394">MOTOR_MODEL_WHEEL_RADIUS</a>&#160;&#160;&#160;0.040f</td></tr>
+<tr class="memitem:a26b9bf98bbcc02c5ee24e7c5567f9217" id="r_a26b9bf98bbcc02c5ee24e7c5567f9217"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a26b9bf98bbcc02c5ee24e7c5567f9217">MOTOR_MODEL_TRANSMISSION_RATIO</a>&#160;&#160;&#160;(<a class="el" href="#aca332929efaff6d36eed015679f14368">MOTOR_MODEL_GEAR_RATIO</a> / <a class="el" href="#a2f690e0928ff69f8cb3743c566fd5394">MOTOR_MODEL_WHEEL_RADIUS</a>)</td></tr>
+<tr class="memitem:af70858f9820da193e4d0ebb12afda929" id="r_af70858f9820da193e4d0ebb12afda929"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af70858f9820da193e4d0ebb12afda929">MOTOR_MODEL_ARMATURE_RESISTANCE</a>&#160;&#160;&#160;8.2f</td></tr>
+<tr class="memitem:a166dd75d6cce55561a31383bf407e10e" id="r_a166dd75d6cce55561a31383bf407e10e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a166dd75d6cce55561a31383bf407e10e">MOTOR_MODEL_MOTOR_CONSTANT</a>&#160;&#160;&#160;8.59<a class="el" href="lib_2control__system_2src_2pi__controller_8c.html#adb80a5d1d14be1cba6929b6b347ced40">e</a>-3f</td></tr>
+<tr class="memitem:a1c985062a63c58c28e83ee22dfdadfc2" id="r_a1c985062a63c58c28e83ee22dfdadfc2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a1c985062a63c58c28e83ee22dfdadfc2">MOTOR_MODEL_MAX_TORQUE</a>&#160;&#160;&#160;(0.100f / <a class="el" href="#aca332929efaff6d36eed015679f14368">MOTOR_MODEL_GEAR_RATIO</a>)</td></tr>
+<tr class="memitem:afd243613739666f5b728021dd69d2ddf" id="r_afd243613739666f5b728021dd69d2ddf"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#afd243613739666f5b728021dd69d2ddf">MOTOR_MODEL_MAX_VELOCITY</a>&#160;&#160;&#160;(6600.0f * 2.0f * 3.14159265f / 60.0f)</td></tr>
+<tr class="memitem:ae856bab14785273a18c28fcbe8789f2a" id="r_ae856bab14785273a18c28fcbe8789f2a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae856bab14785273a18c28fcbe8789f2a">MOTOR_MODEL_INVERT_LEFT</a>&#160;&#160;&#160;true</td></tr>
+<tr class="memitem:a1377af4c9df9eb4b97469e0cc79d134e" id="r_a1377af4c9df9eb4b97469e0cc79d134e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a1377af4c9df9eb4b97469e0cc79d134e">MOTOR_MODEL_INVERT_RIGHT</a>&#160;&#160;&#160;false</td></tr>
+<tr class="memitem:a672517230f213cbed2565133a9a4b17e" id="r_a672517230f213cbed2565133a9a4b17e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a672517230f213cbed2565133a9a4b17e">ROBOT_MASS</a>&#160;&#160;&#160;1.0f</td></tr>
+<tr class="memitem:a94d63870aba6e6bfc1a160da2db07438" id="r_a94d63870aba6e6bfc1a160da2db07438"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a94d63870aba6e6bfc1a160da2db07438">ROBOT_MASS_PER_WHEEL</a>&#160;&#160;&#160;(<a class="el" href="#a672517230f213cbed2565133a9a4b17e">ROBOT_MASS</a> / 2.0f)</td></tr>
+<tr class="memitem:a869e6d79f01a039b6591363138c90323" id="r_a869e6d79f01a039b6591363138c90323"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a869e6d79f01a039b6591363138c90323">ROBOT_WHEEL_DISTANCE</a>&#160;&#160;&#160;0.155f</td></tr>
+<tr class="memitem:a7999425c24a78b4e1f97f6d3b7344d15" id="r_a7999425c24a78b4e1f97f6d3b7344d15"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7999425c24a78b4e1f97f6d3b7344d15">MOTOR_MODEL_ROTOR_INERTIA</a>&#160;&#160;&#160;6.8<a class="el" href="lib_2control__system_2src_2pi__controller_8c.html#adb80a5d1d14be1cba6929b6b347ced40">e</a>-8f</td></tr>
+<tr class="memitem:a31f3df7378ff19262d905db79d9ff75b" id="r_a31f3df7378ff19262d905db79d9ff75b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a31f3df7378ff19262d905db79d9ff75b">WHEEL_MASS_IN_AIR</a>&#160;&#160;&#160;(<a class="el" href="#a7999425c24a78b4e1f97f6d3b7344d15">MOTOR_MODEL_ROTOR_INERTIA</a> * <a class="el" href="#a26b9bf98bbcc02c5ee24e7c5567f9217">MOTOR_MODEL_TRANSMISSION_RATIO</a> * <a class="el" href="#a26b9bf98bbcc02c5ee24e7c5567f9217">MOTOR_MODEL_TRANSMISSION_RATIO</a> + 0.02f)</td></tr>
+<tr class="memitem:a72d6105ccdcf8f79f1e979c8ca8fc3dc" id="r_a72d6105ccdcf8f79f1e979c8ca8fc3dc"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a72d6105ccdcf8f79f1e979c8ca8fc3dc">CONTROLLER_DAMPING</a>&#160;&#160;&#160;0.7f</td></tr>
+<tr class="memitem:abbbbacf422b9e3dc3d3be0a1daed669c" id="r_abbbbacf422b9e3dc3d3be0a1daed669c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#abbbbacf422b9e3dc3d3be0a1daed669c">CONTROLLER_OMEGA_0</a>&#160;&#160;&#160;((1000.0f / <a class="el" href="#a0e3cc4a366ffb5700421398683f33a60">CONTROL_SYSTEM_TASK_PERIOD_MS</a>) / (4.6f * <a class="el" href="#a72d6105ccdcf8f79f1e979c8ca8fc3dc">CONTROLLER_DAMPING</a>))</td></tr>
+<tr class="memitem:a3c8c4ce365d94b966e5b026aca2af1dc" id="r_a3c8c4ce365d94b966e5b026aca2af1dc"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a3c8c4ce365d94b966e5b026aca2af1dc">PD_CONTROLLER_KP</a>&#160;&#160;&#160;(<a class="el" href="#abbbbacf422b9e3dc3d3be0a1daed669c">CONTROLLER_OMEGA_0</a> / (2.0f * <a class="el" href="#a72d6105ccdcf8f79f1e979c8ca8fc3dc">CONTROLLER_DAMPING</a>))</td></tr>
+<tr class="memitem:abb2c95a078a79033a443208e273cd8c2" id="r_abb2c95a078a79033a443208e273cd8c2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#abb2c95a078a79033a443208e273cd8c2">PD_CONTROLLER_KD</a>&#160;&#160;&#160;(2.0f * <a class="el" href="#a72d6105ccdcf8f79f1e979c8ca8fc3dc">CONTROLLER_DAMPING</a> * <a class="el" href="#abbbbacf422b9e3dc3d3be0a1daed669c">CONTROLLER_OMEGA_0</a>)</td></tr>
 <tr class="memitem:a0e3cc4a366ffb5700421398683f33a60" id="r_a0e3cc4a366ffb5700421398683f33a60"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a0e3cc4a366ffb5700421398683f33a60">CONTROL_SYSTEM_TASK_PERIOD_MS</a>&#160;&#160;&#160;5</td></tr>
 <tr class="memitem:ab261af5cc162e1530abc121e3c5595f6" id="r_ab261af5cc162e1530abc121e3c5595f6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab261af5cc162e1530abc121e3c5595f6">CONTROL_SYSTEM_TASK_PERIOD_S</a>&#160;&#160;&#160;((float)<a class="el" href="#a0e3cc4a366ffb5700421398683f33a60">CONTROL_SYSTEM_TASK_PERIOD_MS</a> / 1000.0f)</td></tr>
 <tr class="memitem:aef256d73dd0e41c4302ce129af19fff5" id="r_aef256d73dd0e41c4302ce129af19fff5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aef256d73dd0e41c4302ce129af19fff5">SEQUENCER_TASK_PERIOD_MS</a>&#160;&#160;&#160;100</td></tr>
@@ -184,6 +202,36 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Control system task period [s] </p>
+
+</div>
+</div>
+<a id="a72d6105ccdcf8f79f1e979c8ca8fc3dc" name="a72d6105ccdcf8f79f1e979c8ca8fc3dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72d6105ccdcf8f79f1e979c8ca8fc3dc">&#9670;&#160;</a></span>CONTROLLER_DAMPING</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CONTROLLER_DAMPING&#160;&#160;&#160;0.7f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Damping ratio D [-] </p>
+
+</div>
+</div>
+<a id="abbbbacf422b9e3dc3d3be0a1daed669c" name="abbbbacf422b9e3dc3d3be0a1daed669c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbbbacf422b9e3dc3d3be0a1daed669c">&#9670;&#160;</a></span>CONTROLLER_OMEGA_0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CONTROLLER_OMEGA_0&#160;&#160;&#160;((1000.0f / <a class="el" href="#a0e3cc4a366ffb5700421398683f33a60">CONTROL_SYSTEM_TASK_PERIOD_MS</a>) / (4.6f * <a class="el" href="#a72d6105ccdcf8f79f1e979c8ca8fc3dc">CONTROLLER_DAMPING</a>))</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Natural frequency [rad/s], 62.1 rad/s at 5 ms </p>
 
 </div>
 </div>
@@ -284,7 +332,7 @@ Macros</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MOTOR_DRIVER_MOTOR_A_FREE_SPIN&#160;&#160;&#160;false</td>
+          <td class="memname">#define MOTOR_DRIVER_MOTOR_A_FREE_SPIN&#160;&#160;&#160;true</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -304,6 +352,231 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Motor B free spin configuration </p>
+
+</div>
+</div>
+<a id="af70858f9820da193e4d0ebb12afda929" name="af70858f9820da193e4d0ebb12afda929"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af70858f9820da193e4d0ebb12afda929">&#9670;&#160;</a></span>MOTOR_MODEL_ARMATURE_RESISTANCE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOTOR_MODEL_ARMATURE_RESISTANCE&#160;&#160;&#160;8.2f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Terminal resistance [Ohm] </p>
+
+</div>
+</div>
+<a id="aca332929efaff6d36eed015679f14368" name="aca332929efaff6d36eed015679f14368"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca332929efaff6d36eed015679f14368">&#9670;&#160;</a></span>MOTOR_MODEL_GEAR_RATIO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOTOR_MODEL_GEAR_RATIO&#160;&#160;&#160;33.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Gear ratio motor shaft : wheel [-] </p>
+
+</div>
+</div>
+<a id="ae856bab14785273a18c28fcbe8789f2a" name="ae856bab14785273a18c28fcbe8789f2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae856bab14785273a18c28fcbe8789f2a">&#9670;&#160;</a></span>MOTOR_MODEL_INVERT_LEFT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOTOR_MODEL_INVERT_LEFT&#160;&#160;&#160;true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Invert direction of the left motor (A): mounted mirrored </p>
+
+</div>
+</div>
+<a id="a1377af4c9df9eb4b97469e0cc79d134e" name="a1377af4c9df9eb4b97469e0cc79d134e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1377af4c9df9eb4b97469e0cc79d134e">&#9670;&#160;</a></span>MOTOR_MODEL_INVERT_RIGHT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOTOR_MODEL_INVERT_RIGHT&#160;&#160;&#160;false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Invert direction of the right motor (B) </p>
+
+</div>
+</div>
+<a id="a1c985062a63c58c28e83ee22dfdadfc2" name="a1c985062a63c58c28e83ee22dfdadfc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c985062a63c58c28e83ee22dfdadfc2">&#9670;&#160;</a></span>MOTOR_MODEL_MAX_TORQUE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOTOR_MODEL_MAX_TORQUE&#160;&#160;&#160;(0.100f / <a class="el" href="#aca332929efaff6d36eed015679f14368">MOTOR_MODEL_GEAR_RATIO</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Max. intermittent torque at the motor shaft [Nm] (100 mNm at the gearhead output / 33) </p>
+
+</div>
+</div>
+<a id="afd243613739666f5b728021dd69d2ddf" name="afd243613739666f5b728021dd69d2ddf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd243613739666f5b728021dd69d2ddf">&#9670;&#160;</a></span>MOTOR_MODEL_MAX_VELOCITY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOTOR_MODEL_MAX_VELOCITY&#160;&#160;&#160;(6600.0f * 2.0f * 3.14159265f / 60.0f)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>No-load speed of the motor shaft [rad/s] (6600 rpm) </p>
+
+</div>
+</div>
+<a id="a166dd75d6cce55561a31383bf407e10e" name="a166dd75d6cce55561a31383bf407e10e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a166dd75d6cce55561a31383bf407e10e">&#9670;&#160;</a></span>MOTOR_MODEL_MOTOR_CONSTANT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOTOR_MODEL_MOTOR_CONSTANT&#160;&#160;&#160;8.59<a class="el" href="lib_2control__system_2src_2pi__controller_8c.html#adb80a5d1d14be1cba6929b6b347ced40">e</a>-3f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Torque constant [Nm/A] (8.59 mNm/A) </p>
+
+</div>
+</div>
+<a id="a7999425c24a78b4e1f97f6d3b7344d15" name="a7999425c24a78b4e1f97f6d3b7344d15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7999425c24a78b4e1f97f6d3b7344d15">&#9670;&#160;</a></span>MOTOR_MODEL_ROTOR_INERTIA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOTOR_MODEL_ROTOR_INERTIA&#160;&#160;&#160;6.8<a class="el" href="lib_2control__system_2src_2pi__controller_8c.html#adb80a5d1d14be1cba6929b6b347ced40">e</a>-8f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Rotor inertia [kg*m^2] (0.68 gcm^2) </p>
+
+</div>
+</div>
+<a id="a26b9bf98bbcc02c5ee24e7c5567f9217" name="a26b9bf98bbcc02c5ee24e7c5567f9217"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26b9bf98bbcc02c5ee24e7c5567f9217">&#9670;&#160;</a></span>MOTOR_MODEL_TRANSMISSION_RATIO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOTOR_MODEL_TRANSMISSION_RATIO&#160;&#160;&#160;(<a class="el" href="#aca332929efaff6d36eed015679f14368">MOTOR_MODEL_GEAR_RATIO</a> / <a class="el" href="#a2f690e0928ff69f8cb3743c566fd5394">MOTOR_MODEL_WHEEL_RADIUS</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Motor shaft angle per wheel travel [1/m] = 825 1/m </p>
+
+</div>
+</div>
+<a id="a2f690e0928ff69f8cb3743c566fd5394" name="a2f690e0928ff69f8cb3743c566fd5394"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f690e0928ff69f8cb3743c566fd5394">&#9670;&#160;</a></span>MOTOR_MODEL_WHEEL_RADIUS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOTOR_MODEL_WHEEL_RADIUS&#160;&#160;&#160;0.040f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Wheel radius [m] (diameter 80 mm) </p>
+
+</div>
+</div>
+<a id="abb2c95a078a79033a443208e273cd8c2" name="abb2c95a078a79033a443208e273cd8c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb2c95a078a79033a443208e273cd8c2">&#9670;&#160;</a></span>PD_CONTROLLER_KD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PD_CONTROLLER_KD&#160;&#160;&#160;(2.0f * <a class="el" href="#a72d6105ccdcf8f79f1e979c8ca8fc3dc">CONTROLLER_DAMPING</a> * <a class="el" href="#abbbbacf422b9e3dc3d3be0a1daed669c">CONTROLLER_OMEGA_0</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>kd = 2 D omega_0 = 87.0 [1/s] </p>
+
+</div>
+</div>
+<a id="a3c8c4ce365d94b966e5b026aca2af1dc" name="a3c8c4ce365d94b966e5b026aca2af1dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c8c4ce365d94b966e5b026aca2af1dc">&#9670;&#160;</a></span>PD_CONTROLLER_KP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PD_CONTROLLER_KP&#160;&#160;&#160;(<a class="el" href="#abbbbacf422b9e3dc3d3be0a1daed669c">CONTROLLER_OMEGA_0</a> / (2.0f * <a class="el" href="#a72d6105ccdcf8f79f1e979c8ca8fc3dc">CONTROLLER_DAMPING</a>))</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>kp = omega_0 / (2 D) = 44.4 [1/s] </p>
+
+</div>
+</div>
+<a id="a672517230f213cbed2565133a9a4b17e" name="a672517230f213cbed2565133a9a4b17e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a672517230f213cbed2565133a9a4b17e">&#9670;&#160;</a></span>ROBOT_MASS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ROBOT_MASS&#160;&#160;&#160;1.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Total mass of the robot [kg] (weighed, approx.) </p>
+
+</div>
+</div>
+<a id="a94d63870aba6e6bfc1a160da2db07438" name="a94d63870aba6e6bfc1a160da2db07438"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94d63870aba6e6bfc1a160da2db07438">&#9670;&#160;</a></span>ROBOT_MASS_PER_WHEEL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ROBOT_MASS_PER_WHEEL&#160;&#160;&#160;(<a class="el" href="#a672517230f213cbed2565133a9a4b17e">ROBOT_MASS</a> / 2.0f)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Mass carried by one wheel [kg] </p>
+
+</div>
+</div>
+<a id="a869e6d79f01a039b6591363138c90323" name="a869e6d79f01a039b6591363138c90323"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a869e6d79f01a039b6591363138c90323">&#9670;&#160;</a></span>ROBOT_WHEEL_DISTANCE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ROBOT_WHEEL_DISTANCE&#160;&#160;&#160;0.155f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Distance between the wheel centres [m] (145 mm inside + 10 mm wheel width) </p>
 
 </div>
 </div>
@@ -409,6 +682,21 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>UDP port for communication </p>
+
+</div>
+</div>
+<a id="a31f3df7378ff19262d905db79d9ff75b" name="a31f3df7378ff19262d905db79d9ff75b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31f3df7378ff19262d905db79d9ff75b">&#9670;&#160;</a></span>WHEEL_MASS_IN_AIR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WHEEL_MASS_IN_AIR&#160;&#160;&#160;(<a class="el" href="#a7999425c24a78b4e1f97f6d3b7344d15">MOTOR_MODEL_ROTOR_INERTIA</a> * <a class="el" href="#a26b9bf98bbcc02c5ee24e7c5567f9217">MOTOR_MODEL_TRANSMISSION_RATIO</a> * <a class="el" href="#a26b9bf98bbcc02c5ee24e7c5567f9217">MOTOR_MODEL_TRANSMISSION_RATIO</a> + 0.02f)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Effective mass of a free wheel [kg], approx. 0.066 kg </p>
 
 </div>
 </div>

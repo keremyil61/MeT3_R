@@ -1,7 +1,13 @@
 <map id="control_system_config_t" name="control_system_config_t">
-<area shape="rect" id="Node000001" title="Control system configuration structure." alt="" coords="100,106,279,134"/>
-<area shape="rect" id="Node000002" href="$structencoder__driver__config__t.html" title="Configuration structure for the encoder driver." alt="" coords="5,5,182,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,42,153,80,178,106,173,105,150,84,115,47"/>
-<area shape="rect" id="Node000003" href="$structmotor__driver__config__t.html" title="Motor driver configuration structure." alt="" coords="205,5,368,33"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="280,46,272,67,259,84,243,97,224,108,223,103,240,93,256,80,267,64,276,49"/>
+<area shape="rect" id="Node000001" title="Control system configuration structure." alt="" coords="652,91,831,119"/>
+<area shape="rect" id="Node000002" href="$structencoder__driver__config__t.html" title="Configuration structure for the encoder driver." alt="" coords="287,7,463,35"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="478,26,553,36,629,53,675,70,716,91,711,91,673,75,627,58,552,42,478,31"/>
+<area shape="rect" id="Node000003" href="$structmotor__driver__config__t.html" title="Motor driver configuration structure." alt="" coords="293,63,456,91"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="472,82,654,98,649,99,472,87"/>
+<area shape="rect" id="Node000004" href="$structmotor__model__config__t.html" title="Motor configuration structure." alt="" coords="292,119,458,147"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="473,131,549,129,628,123,670,120,675,119,628,129,549,135,474,137"/>
+<area shape="rect" id="Node000005" href="$structmotor__model__params__t.html" title="Motor parameters structure." alt="" coords="5,119,182,147"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="197,130,294,132,289,134,197,136"/>
+<area shape="rect" id="Node000006" href="$structpd__controller__config__t.html" title="PD position controller configuration structure." alt="" coords="293,175,457,203"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="473,185,549,178,627,161,676,141,716,120,721,119,679,145,629,166,550,183,473,190"/>
 </map>
