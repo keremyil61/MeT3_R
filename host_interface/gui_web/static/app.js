@@ -15,8 +15,13 @@
  * ("control" samples or the "safety" sample).
  */
 const SIGNALS = {
-  enc_A_pos:      { label: "Encoder A Position", color: getVar("--sig-enc-A"),  source: "control" },
-  enc_B_pos:      { label: "Encoder B Position", color: getVar("--sig-enc-B"),  source: "control" },
+  q_L:            { label: "q left [m]",         color: getVar("--sig-enc-A"),  source: "control" },
+  q_R:            { label: "q right [m]",        color: getVar("--sig-enc-B"),  source: "control" },
+  x:              { label: "x [m]",              color: getVar("--sig-x"),      source: "control" },
+  y:              { label: "y [m]",              color: getVar("--sig-y"),      source: "control" },
+  phi:            { label: "phi [rad]",          color: getVar("--sig-phi"),    source: "control" },
+  v:              { label: "v [m/s]",            color: getVar("--sig-v"),      source: "control" },
+  omega:          { label: "omega [rad/s]",      color: getVar("--sig-omega"),  source: "control" },
   safety_level:   { label: "Safety Level",       color: getVar("--sig-safety"), source: "safety" },
 };
 
@@ -99,7 +104,9 @@ const panels = []; // { id, title, signals: Set<string>, windowSec, chart: Chart
  *        (Pose, Velocity, Safety).
  */
 function defaultPanels() {
-  addPanel("Encoder Position", ["enc_A_pos", "enc_B_pos"], 30);
+  addPanel("Wheel Position", ["q_L", "q_R"], 30);
+  addPanel("Pose", ["x", "y", "phi"], 30);
+  addPanel("Velocity", ["v", "omega"], 30);
   addPanel("Safety", ["safety_level"], 30);
 }
 
@@ -289,7 +296,7 @@ function refreshCharts() {
 /**
  * @brief Render the sequencer queue as a row of step cards in #step-track.
  * @param {Array<object>} steps Array of step objects from the latest
- *        telemetry batch, each `{ step_type, step_id, x, y, phi, duration_ms }`.
+ *        telemetry batch, each `{ step_type, step_id, duration_ms, x, y, phi }`.
  */
 function renderSteps(steps) {
   const track = document.getElementById("step-track");
@@ -301,6 +308,12 @@ function renderSteps(steps) {
             <div class="step-id">${s.step_id}</div>
             <div class="step-type">wait</div>
             <div class="step-detail">dur ${s.duration_ms}ms</div>
+          </div>`;
+        case 1: // move to
+          return `<div class="step-card type-move-to">
+            <div class="step-id">${s.step_id}</div>
+            <div class="step-type">move to</div>
+            <div class="step-detail">x ${s.x.toFixed(2)} m<br>y ${s.y.toFixed(2)} m<br>phi ${s.phi.toFixed(2)} rad</div>
           </div>`;
         default: // unrecognized step type
           return `<div class="step-card type-unknown">
@@ -365,8 +378,7 @@ function connectStream() {
     }
     for (const c of batch.control_samples) {
       const tSec = toSessionSeconds(c.t_us);
-      pushSample("enc_A_pos", tSec, c.enc_A_pos);
-      pushSample("enc_B_pos", tSec, c.enc_B_pos);
+      for (const key of ["q_L", "q_R", "x", "y", "phi", "v", "omega"]) pushSample(key, tSec, c[key]);
     }
 
     if (batch.safety_samples.length) {
@@ -432,6 +444,17 @@ function wireCommandForms() {
     btn.addEventListener("click", () => {
       postCommand("/api/command/safety", { event: Number(btn.dataset.event) });
     });
+  });
+
+  document.getElementById("form-move-to").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    postCommand("/api/command/move_to", {
+      x: Number(f.get("x")),
+      y: Number(f.get("y")),
+      phi: Number(f.get("phi"))
+    });
+    e.target.reset();
   });
 
   document.getElementById("form-wait").addEventListener("submit", (e) => {

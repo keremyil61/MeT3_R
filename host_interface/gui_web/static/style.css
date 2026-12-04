@@ -12,6 +12,11 @@
 
   --sig-enc-A: #5eb3f6;
   --sig-enc-B: #f2a154;
+  --sig-x: #7bd88f;
+  --sig-y: #c792ea;
+  --sig-phi: #ff6b6b;
+  --sig-v: #4dd0e1;
+  --sig-omega: #f78fb3;
   --sig-safety: #f5c451;
 
   --font-ui: "Inter", "Segoe UI", system-ui, sans-serif;

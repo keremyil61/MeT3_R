@@ -56,6 +56,7 @@ esp_err_t control_system_init(const control_system_config_t *config)
     ESP_ERROR_CHECK(motor_model_init(&cfg.motor_model_config));
     ESP_ERROR_CHECK(pd_controller_init(&cfg.pd_config));
     ESP_ERROR_CHECK(pi_controller_init(&cfg.pi_config));
+    ESP_ERROR_CHECK(kinematics_init(&cfg.kinematics_config));
 
     // Set the control system initialized bit in the event group
     xEventGroupSetBits(control_system_event_group, CONTROL_SYSTEM_INITIALIZED_BIT);
@@ -77,6 +78,8 @@ void control_system_task(void *arg)
     float qd[2] = {0.0f, 0.0f};           // Joint velocities [m/s]
     float Q[2] = {0.0f, 0.0f};            // Forces at the wheels [N]
     float U[2] = {0.0f, 0.0f};            // Motor voltages [V]
+    float xi[3] = {0.0f, 0.0f, 0.0f};     // Robot pose in the global frame [x, y, phi] [m, m, rad] (odometry)
+    float xid[3] = {0.0f, 0.0f, 0.0f};    // Robot velocity in the global frame [m/s, m/s, rad/s]
     TickType_t last_wake = xTaskGetTickCount();
 
     // Number of control cycles between two telemetry samples (100 ms / 5 ms = 20)
@@ -90,6 +93,9 @@ void control_system_task(void *arg)
         encoder_driver_get_angles(shaft_angles);
         motor_model_calc_q(shaft_angles, q);
         motor_model_calc_qd(q, qd);
+
+        // Forward kinematics and odometry: wheel velocities -> robot velocity -> pose (P04)
+        kinematics_calc_fw_kin_odom(qd, xi, xid);
 
         // 2. Integrator of the PI controller: only active while the motors are enabled (SL_ACTIVE)
         const safety_level_t level = safety_system_get_level();
@@ -137,6 +143,15 @@ void control_system_task(void *arg)
             left_is_setpoint_wheel = true;
             break;
         }
+        case CONTROL_SYSTEM_MODE_P04_INV_KIN:
+        {
+            // P04.2: test velocity -> inverse kinematics -> wheel velocities -> PI controller
+            float qd_d[2];
+            kinematics_calc_inv_kin(cfg.test_xid_d, qd_d);
+            pi_controller_calc_Q(qd, qd_d, Q);
+            break;
+        }
+        case CONTROL_SYSTEM_MODE_P04_ODOMETRY: // P04.1: robot is pushed by hand, no force
         default:
             Q[0] = 0.0f;
             Q[1] = 0.0f;
@@ -149,12 +164,18 @@ void control_system_task(void *arg)
         {
             U[0] = 0.0f; // Left motor is in free spin (see config.h)
         }
+        if (cfg.control_mode == CONTROL_SYSTEM_MODE_P04_ODOMETRY)
+        {
+            U[0] = 0.0f; // No back-EMF compensation, otherwise the motors would help pushing
+            U[1] = 0.0f;
+        }
         motor_driver_set_voltage(U);
 
-        // 4. Every 100 ms: send the joint positions to the host PC
+        // 4. Every 100 ms: send wheel positions, pose and velocity to the host PC
         if (cycle_counter % telemetry_cycles == 0)
         {
-            udp_interface_add_control_sample(q[0], q[1]);
+            const float v = cosf(xi[2]) * xid[0] + sinf(xi[2]) * xid[1]; // Translational velocity in the robot frame
+            udp_interface_add_control_sample(q, xi, v, xid[2]);
         }
         cycle_counter++;
 

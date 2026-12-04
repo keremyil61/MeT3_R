@@ -85,15 +85,16 @@ void app_main()
     };
 
     // Mass matrix for the PD and PI controllers (2x2, one row per wheel, no coupling)
-    // Test on the bench with the wheels in the air -> effective mass of a free wheel, not the robot mass
+    // P02/P03 on the bench: mass of a free wheel; from P04 on the floor: half the robot mass per wheel
     static const float wheel_mass_matrix[4] = {
-        WHEEL_MASS_IN_AIR, 0.0f,
-        0.0f, WHEEL_MASS_IN_AIR};
+        WHEEL_MASS, 0.0f,
+        0.0f, WHEEL_MASS};
 
     const control_system_config_t control_config = {
         .control_mode = (control_system_mode_t)CONTROL_MODE,
         .velocity_setpoint_gain = VELOCITY_SETPOINT_GAIN,
         .max_wheel_velocity = WHEEL_MAX_VELOCITY,
+        .test_xid_d = {P04_TEST_V, 0.0f, P04_TEST_OMEGA},
         .task_period_ms = CONTROL_SYSTEM_TASK_PERIOD_MS,
         .encoder_config = {
             .enc_A_pulses_per_revolution = ENCODER_DRIVER_ENC_A_PPR,
@@ -117,6 +118,10 @@ void app_main()
             .M = wheel_mass_matrix,
             .dim = 2,
         },
+        .kinematics_config = {
+            .dt = CONTROL_SYSTEM_TASK_PERIOD_S,
+            .wheel_distance = ROBOT_WHEEL_DISTANCE,
+        },
         .pi_config = {
             .dt = CONTROL_SYSTEM_TASK_PERIOD_S,
             .kp = PI_CONTROLLER_KP,
@@ -138,7 +143,7 @@ void app_main()
     /* Core 1: high-priority real time tasks (safety, control)
      * Core 0: low-priority tasks (network, sequencer) */
     xTaskCreatePinnedToCore(safety_system_task, "safety_system", 2048, NULL, 5, NULL, 1);
-    xTaskCreatePinnedToCore(control_system_task, "control_system", 4096, NULL, 5, NULL, 1);
+    xTaskCreatePinnedToCore(control_system_task, "control_system", 4096, NULL, 4, NULL, 1);
     xTaskCreatePinnedToCore(udp_interface_task, "udp_interface_task", 4096, NULL, 3, NULL, 0);
     xTaskCreatePinnedToCore(update_bus_voltage_task, "update_bus_voltage_task", 2048, NULL, 2, NULL, 0);
     xTaskCreatePinnedToCore(sequencer_task, "sequencer_task", 4096, NULL, 3, NULL, 0);

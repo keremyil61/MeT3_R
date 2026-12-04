@@ -19,7 +19,13 @@
 #define CONTROL_MODE_P02_FOLLOW 2                   /**< P02: right wheel follows the left wheel (PD position control) */
 #define CONTROL_MODE_P03_STEER_BY_WIRE 31           /**< P03.1: both wheels follow each other (steer-by-wire) */
 #define CONTROL_MODE_P03_VELOCITY 32                /**< P03.2: position of the left wheel = velocity setpoint of the right wheel (PI) */
-#define CONTROL_MODE CONTROL_MODE_P03_VELOCITY /**< Active mode */
+#define CONTROL_MODE_P04_ODOMETRY 41                /**< P04.1: forward kinematics and odometry, motors without voltage (push by hand) */
+#define CONTROL_MODE_P04_INV_KIN 42                 /**< P04.2: inverse kinematics, robot drives with P04_TEST_V / P04_TEST_OMEGA */
+#define CONTROL_MODE CONTROL_MODE_P04_INV_KIN     /**< Active mode */
+
+// Test velocities for P04.2 (robot frame): test 1 straight ahead, test 2 rotation on the spot
+#define P04_TEST_V 0.0f    /**< Translational velocity [m/s] */
+#define P04_TEST_OMEGA 1.0f /**< Rotational velocity [rad/s] */
 
 // Safety system configuration constants
 #define SAFETY_SYSTEM_TASK_PERIOD_MS 1     /**< Safety system task period [ms] */
@@ -43,6 +49,7 @@
 #define MOTOR_DRIVER_BUS_VOLTAGE_UPDATE_PERIOD_MS 10000 /**< Bus voltage update period [ms] */
 #define MOTOR_DRIVER_MIN_BUS_VOLTAGE 5.0f               /**< Minimum bus voltage [V] */
 #define MOTOR_DRIVER_MOTOR_A_FREE_SPIN (CONTROL_MODE == CONTROL_MODE_P02_FOLLOW || CONTROL_MODE == CONTROL_MODE_P03_VELOCITY) /**< Motor A free spin: only when the left wheel is the setpoint wheel */
+#define WHEELS_IN_AIR (CONTROL_MODE < CONTROL_MODE_P04_ODOMETRY)                                                          /**< P02/P03 are tested on the bench, from P04 on the robot drives on the floor */
 #define MOTOR_DRIVER_MOTOR_B_FREE_SPIN false            /**< Motor B free spin configuration */
 
 // Motor model configuration constants (P02)
@@ -66,6 +73,8 @@
 // Rotor inertia reflected to the wheel: m = J * i^2 = 6.8e-8 kgm^2 * 825^2 1/m^2 = 0.046 kg, plus approx. 0.02 kg for wheel and gearhead
 #define MOTOR_MODEL_ROTOR_INERTIA 6.8e-8f                                                                         /**< Rotor inertia [kg*m^2] (0.68 gcm^2) */
 #define WHEEL_MASS_IN_AIR (MOTOR_MODEL_ROTOR_INERTIA * MOTOR_MODEL_TRANSMISSION_RATIO * MOTOR_MODEL_TRANSMISSION_RATIO + 0.02f) /**< Effective mass of a free wheel [kg], approx. 0.066 kg */
+#define WHEEL_MASS_ON_FLOOR (ROBOT_MASS_PER_WHEEL + WHEEL_MASS_IN_AIR)                                                         /**< Effective mass per wheel when the robot drives [kg], approx. 0.57 kg */
+#define WHEEL_MASS (WHEELS_IN_AIR ? WHEEL_MASS_IN_AIR : WHEEL_MASS_ON_FLOOR)                                                    /**< Mass used by the controllers [kg] */
 
 // Controller design (Skript Def. 2.7.5): omega_0 = f_task / (4.6 * D), D = 0.7
 #define CONTROLLER_DAMPING 0.7f                                                                    /**< Damping ratio D [-] */
@@ -79,7 +88,7 @@
 #define PI_CONTROLLER_KP (2.0f * CONTROLLER_DAMPING * CONTROLLER_OMEGA_0) /**< kp = 2 D omega_0 = 87.0 [1/s] */
 #define PI_CONTROLLER_KI (CONTROLLER_OMEGA_0 * CONTROLLER_OMEGA_0)        /**< ki = omega_0^2 = 3858 [1/s^2] */
 #define WHEEL_MAX_FORCE (0.100f / MOTOR_MODEL_WHEEL_RADIUS)                /**< Max. intermittent force at the wheel [N] (100 mNm / r = 2.5 N) */
-#define PI_CONTROLLER_INTEGRAL_LIMIT (WHEEL_MAX_FORCE / (WHEEL_MASS_IN_AIR * PI_CONTROLLER_KI)) /**< Integral limit [m]: the I part alone can just reach the max. force */
+#define PI_CONTROLLER_INTEGRAL_LIMIT (WHEEL_MAX_FORCE / (WHEEL_MASS * PI_CONTROLLER_KI)) /**< Integral limit [m]: the I part alone can just reach the max. force */
 
 // Velocity setpoint (P03.2): one revolution of the setpoint wheel = maximum velocity
 #define WHEEL_MAX_VELOCITY (MOTOR_MODEL_MAX_VELOCITY / MOTOR_MODEL_TRANSMISSION_RATIO)                          /**< Max. wheel velocity [m/s] (approx. 0.84 m/s) */

@@ -47,6 +47,8 @@ MSG_TYPE_CMD_SAFETY = 0x02
 MSG_TYPE_CMD_REMOVE_STEP = 0x03
 ## Host -> ESP32: queue a wait step.
 MSG_TYPE_CMD_WAIT = 0x04
+## Host -> ESP32: queue a move-to step.
+MSG_TYPE_CMD_MOVE_TO = 0x05
 ## Host -> ESP32: unregister this host as the telemetry destination.
 MSG_TYPE_GOODBYE = 0xFF
 ## @}
@@ -66,10 +68,11 @@ STEPS_PER_BATCH = 5
 
 ## One safety sample: `timestamp_us` (uint32), `safety_level` (uint8).
 SAFETY_SAMPLE_FMT = "<IB"
-## One control sample: `timestamp_us` (uint32), `enc_A_pos, enc_B_pos` (2x float32).
-CONTROL_SAMPLE_FMT = "<I2f"
-## One sequencer step: `step_type, step_id` (uint8 each), `duration_ms` (uint32).
-SEQUENCER_STEP_FMT = "<BBI"
+## One control sample: `timestamp_us` (uint32), `q_L, q_R, x, y, phi, v, omega` (7x float32).
+CONTROL_SAMPLE_FMT = "<I7f"
+## One sequencer step: `step_type, step_id` (uint8 each), `duration_ms` (uint32),
+#  `x, y, phi` (3x float32).
+SEQUENCER_STEP_FMT = "<BBI3f"
 ## Telemetry packet header: `magic, msg_type` (uint8 each), `seq` (uint16),
 #  `safety_cnt, control_cnt, steps_cnt` (uint8 each).
 HEADER_FMT = "<BBHBBB"
@@ -79,6 +82,8 @@ HELLO_FMT = "<BBH"
 SAFETY_FMT = "<BBHB"
 ## Wait command packet: `magic, msg_type` (uint8 each), `seq` (uint16), `duration_ms` (uint32).
 WAIT_FMT = "<BBHI"
+## Move-to command packet: `magic, msg_type` (uint8 each), `seq` (uint16), `x, y, phi` (3x float32).
+MOVE_TO_FMT = "<BBH3f"
 ## Remove-step command packet: `magic, msg_type` (uint8 each), `seq` (uint16), `step_id` (uint8).
 REMOVE_STEP_FMT = "<BBHB"
 ## @}
@@ -94,6 +99,8 @@ HEADER_SIZE = struct.calcsize(HEADER_FMT)
 # Sequencer step_type values (must match firmware).
 ## Sequencer step type: wait for a fixed duration.
 STEP_TYPE_WAIT = 0
+## Sequencer step type: move to a target pose.
+STEP_TYPE_MOVE_TO = 1
 
 
 # --------------------------------------------------------------------------
@@ -115,7 +122,7 @@ def find_config_path(explicit_path: Optional[str] = None) -> Optional[Path]:
       1. explicit_path argument
       2. ESP32_CONFIG_PATH environment variable
       3. ./esp32_config.json (current working directory)
-      4. <repo_root>/esp32_config.json (repo root = parent of this file's
+      4. esp32_config.json in the repo root (repo root = parent of this file's
          parent, i.e. host_interface/ when this file is at core/)
 
     @param explicit_path Optional explicit path that, if given, is checked
@@ -162,7 +169,7 @@ def resolve_host(host: str) -> str:
     @details
     Plain dotted IPv4 addresses are returned unchanged. Regular DNS
     hostnames and mDNS '.local' names (e.g. an ESP32 advertising itself as
-    'esp32-robot.local') are resolved via the OS resolver -- note that
+    'robot_1.local') are resolved via the OS resolver -- note that
     '.local' resolution requires mDNS support to be set up on this machine
     (built in on macOS; on Linux needs avahi-daemon + libnss-mdns; on
     Windows needs Bonjour/iTunes or similar).
@@ -210,10 +217,20 @@ class ControlSample:
     """
     ## ESP32-side timestamp of the sample, in microseconds since boot.
     timestamp_us: int
-    ## Encoder A position.
-    enc_A_pos: float
-    ## Encoder B position.
-    enc_B_pos: float
+    ## Position of the left wheel [m].
+    q_L: float
+    ## Position of the right wheel [m].
+    q_R: float
+    ## Robot x position in the global frame [m].
+    x: float
+    ## Robot y position in the global frame [m].
+    y: float
+    ## Robot orientation in the global frame [rad].
+    phi: float
+    ## Translational velocity of the robot [m/s].
+    v: float
+    ## Rotational velocity of the robot [rad/s].
+    omega: float
 
 
 @dataclass
@@ -225,12 +242,18 @@ class SequencerStep:
     Only the fields relevant to `step_type` carry valid data; the rest are
     zero (e.g. for a STEP_TYPE_WAIT step only `duration_ms` is meaningful).
     """
-    ## STEP_TYPE_MOVE_TO or STEP_TYPE_WAIT.
+    ## STEP_TYPE_WAIT or STEP_TYPE_MOVE_TO.
     step_type: int
     ## Firmware-assigned id of this step, used with send_remove_step().
     step_id: int
     ## Wait duration in milliseconds (valid for STEP_TYPE_WAIT).
     duration_ms: int
+    ## Target x position in the global frame [m] (valid for STEP_TYPE_MOVE_TO).
+    x: float = 0.0
+    ## Target y position in the global frame [m] (valid for STEP_TYPE_MOVE_TO).
+    y: float = 0.0
+    ## Target orientation in the global frame [rad] (valid for STEP_TYPE_MOVE_TO).
+    phi: float = 0.0
 
 
 @dataclass
@@ -327,6 +350,18 @@ def build_wait_cmd(seq: int, duration_ms: int) -> bytes:
     return struct.pack(WAIT_FMT, PROTO_MAGIC, MSG_TYPE_CMD_WAIT, seq, duration_ms)
 
 
+def build_move_to_cmd(seq: int, x: float, y: float, phi: float) -> bytes:
+    """!
+    @brief Build a command packet that queues a move-to sequencer step.
+    @param seq Outgoing sequence number (see _SeqCounter.next()).
+    @param x Target x position in the global frame [m].
+    @param y Target y position in the global frame [m].
+    @param phi Target orientation in the global frame [rad].
+    @return The packed command packet bytes.
+    """
+    return struct.pack(MOVE_TO_FMT, PROTO_MAGIC, MSG_TYPE_CMD_MOVE_TO, seq, x, y, phi)
+
+
 def build_remove_step_cmd(seq: int, step_id: int) -> bytes:
     """!
     @brief Build a command packet that removes a queued sequencer step.
@@ -377,18 +412,18 @@ def parse_telemetry(data: bytes) -> Optional[TelemetryBatch]:
     for _ in range(control_cnt):
         if offset + CONTROL_SAMPLE_SIZE > len(data):
             break
-        ts, enc_A_pos, enc_B_pos = struct.unpack_from(CONTROL_SAMPLE_FMT, data, offset)
-        batch.control_samples.append(ControlSample(ts, enc_A_pos, enc_B_pos))
+        ts, q_L, q_R, x, y, phi, v, omega = struct.unpack_from(CONTROL_SAMPLE_FMT, data, offset)
+        batch.control_samples.append(ControlSample(ts, q_L, q_R, x, y, phi, v, omega))
         offset += CONTROL_SAMPLE_SIZE
 
     offset = HEADER_SIZE + SAMPLES_PER_BATCH * (SAFETY_SAMPLE_SIZE + CONTROL_SAMPLE_SIZE)
     for _ in range(steps_cnt):
         if offset + SEQUENCER_STEP_SIZE > len(data):
             break
-        step_type, step_id, duration_ms = struct.unpack_from(
+        step_type, step_id, duration_ms, x, y, phi = struct.unpack_from(
             SEQUENCER_STEP_FMT, data, offset
         )
-        batch.steps.append(SequencerStep(step_type, step_id, duration_ms))
+        batch.steps.append(SequencerStep(step_type, step_id, duration_ms, x, y, phi))
         offset += SEQUENCER_STEP_SIZE
 
     return batch
@@ -413,7 +448,7 @@ class UdpClient:
     Usage:
     @code
         client = UdpClient("192.168.1.50")          # or a hostname:
-        client = UdpClient("esp32-robot.local")
+        client = UdpClient("robot_1.local")
         client.on_telemetry(my_callback)
         client.start()
         ...
@@ -571,6 +606,15 @@ class UdpClient:
         @param duration_ms Wait duration in milliseconds.
         """
         self._send(build_wait_cmd(self._seq_counter.next(), duration_ms))
+
+    def send_move_to(self, x: float, y: float, phi: float) -> None:
+        """!
+        @brief Send a command that queues a move-to sequencer step.
+        @param x Target x position in the global frame [m].
+        @param y Target y position in the global frame [m].
+        @param phi Target orientation in the global frame [rad].
+        """
+        self._send(build_move_to_cmd(self._seq_counter.next(), x, y, phi))
 
     def send_remove_step(self, step_id: int) -> None:
         """!
