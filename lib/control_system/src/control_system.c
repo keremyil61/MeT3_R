@@ -23,6 +23,18 @@ static EventGroupHandle_t control_system_event_group = NULL; /**< Event group fo
 
 #define TELEMETRY_PERIOD_MS 100 /**< Period for sending telemetry samples to the host [ms] */
 
+/**
+ * @brief Triangle wave with period 1 and range [0, 1] (P01 test signal).
+ * triangle(0) = 0, triangle(0.5) = 1, triangle(1) = 0, ...
+ * @param x Input value [-]
+ * @return Triangle wave value in the range [0, 1]
+ */
+static float triangle(float x)
+{
+    const float frac = x - floorf(x);       // Fractional part of x, range [0, 1)
+    return 1.0f - fabsf(2.0f * frac - 1.0f); // 0 -> 1 -> 0 over one period
+}
+
 esp_err_t control_system_init(const control_system_config_t *config)
 {
     ESP_LOGI(TAG, "Initializing control system...");
@@ -201,6 +213,16 @@ void control_system_task(void *arg)
 
         // Motor model: force and velocity -> voltage
         motor_model_calc_voltage(Q, qd, U);
+        if (cfg.control_mode == CONTROL_SYSTEM_MODE_P01_TEST_SIGNAL)
+        {
+            // P01 task 1.4: test voltages without motor model
+            //   U_L = sin(0.2 * pi * t)          -> sine, amplitude 1 V, period 10 s
+            //   U_R = 2 * triangle(0.5 * t) - 1  -> triangle, range [-1, 1] V, period 2 s
+            // The motors only turn in SL_ACTIVE (the safety system disables them otherwise)
+            const float t = (float)cycle_counter * (float)cfg.task_period_ms / 1000.0f; // Time since start [s]
+            U[0] = sinf(0.2f * (float)M_PI * t);
+            U[1] = 2.0f * triangle(0.5f * t) - 1.0f;
+        }
         if (left_is_setpoint_wheel)
         {
             U[0] = 0.0f; // Left motor is in free spin (see config.h)
@@ -216,7 +238,12 @@ void control_system_task(void *arg)
         if (cycle_counter % telemetry_cycles == 0)
         {
             const float v = cosf(xi[2]) * xid[0] + sinf(xi[2]) * xid[1]; // Translational velocity in the robot frame
-            if (cfg.control_mode == CONTROL_SYSTEM_MODE_P06_TCP)
+            if (cfg.control_mode == CONTROL_SYSTEM_MODE_P01_TEST_SIGNAL)
+            {
+                // P01 task 1.3: send the raw encoder angles of the motor shafts [rad] (shown as "q left/right")
+                udp_interface_add_control_sample(shaft_angles, xi, v, xid[2]);
+            }
+            else if (cfg.control_mode == CONTROL_SYSTEM_MODE_P06_TCP)
             {
                 // P06: plot the TCP position instead of the robot position (phi stays the robot orientation)
                 const float xi_tcp[3] = {r_tcp[0], r_tcp[1], xi[2]};

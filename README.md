@@ -12,7 +12,7 @@ Alle sechs Praktika laufen in derselben Firmware. Welches Praktikum aktiv ist, w
 
 | Praktikum | `CONTROL_MODE` | Was läuft | Wichtigste Dateien |
 |---|---|---|---|
-| P01 | – (Tag `P01`) | Encoder alle 100 ms senden, Testspannung sin/Dreieck | `lib/control_system/src/control_system.c` |
+| P01 | `CONTROL_MODE_P01_TEST_SIGNAL` | Encoderwinkel alle 100 ms senden (im GUI als „q left/right“ in rad), Testspannung sin/Dreieck | `lib/control_system/src/control_system.c` |
 | P02 | `CONTROL_MODE_P02_FOLLOW` | Rechtes Rad folgt dem linken (PD-Positionsregler) | `motor_model.c`, `pd_controller.c` |
 | P03.1 | `CONTROL_MODE_P03_STEER_BY_WIRE` | Beide Räder folgen sich gegenseitig | `pd_controller.c` (dim = 2) |
 | P03.2 | `CONTROL_MODE_P03_VELOCITY` | Linkes Rad = Sollgeschwindigkeit rechts (PI-Regler) | `pi_controller.c` |

@@ -42,6 +42,7 @@
  */
 typedef enum
 {
+    CONTROL_SYSTEM_MODE_P01_TEST_SIGNAL = 1,    /**< P01: send the encoder angles, set the test voltages sin / triangle */
     CONTROL_SYSTEM_MODE_P02_FOLLOW = 2,         /**< P02: right wheel follows the left wheel (PD position control) */
     CONTROL_SYSTEM_MODE_P03_STEER_BY_WIRE = 31, /**< P03.1: both wheels follow each other (steer-by-wire) */
     CONTROL_SYSTEM_MODE_P03_VELOCITY = 32,      /**< P03.2: left wheel position = right wheel velocity setpoint (PI) */

@@ -15,7 +15,8 @@
 #pragma once
 
 // Operating mode of the control system: select which exercise runs (requires a new upload)
-// Values: see control_system_mode_t in control_system.h (2 = P02, 31 = P03.1 steer-by-wire, 32 = P03.2 velocity)
+// Values: see control_system_mode_t in control_system.h
+#define CONTROL_MODE_P01_TEST_SIGNAL 1              /**< P01: encoders every 100 ms, test voltages sin / triangle */
 #define CONTROL_MODE_P02_FOLLOW 2                   /**< P02: right wheel follows the left wheel (PD position control) */
 #define CONTROL_MODE_P03_STEER_BY_WIRE 31           /**< P03.1: both wheels follow each other (steer-by-wire) */
 #define CONTROL_MODE_P03_VELOCITY 32                /**< P03.2: position of the left wheel = velocity setpoint of the right wheel (PI) */
