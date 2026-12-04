@@ -131,6 +131,16 @@ void app_main()
             .max_linear_velocity_x = POSITION_CONTROLLER_MAX_V,
             .max_angular_velocity = POSITION_CONTROLLER_MAX_OMEGA,
         },
+        .tcp_kinematics_config = {
+            .r_tcp_x = TCP_R_X,
+            .r_tcp_y = TCP_R_Y,
+        },
+        .position_controller_tcp_config = {
+            .kp = TCP_CONTROLLER_KP,
+            .max_velocity = TCP_CONTROLLER_MAX_V,
+            .max_angular_velocity = TCP_CONTROLLER_MAX_OMEGA,
+            .position_tolerance = TCP_CONTROLLER_TOLERANCE,
+        },
         .pi_config = {
             .dt = CONTROL_SYSTEM_TASK_PERIOD_S,
             .kp = PI_CONTROLLER_KP,

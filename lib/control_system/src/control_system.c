@@ -58,6 +58,8 @@ esp_err_t control_system_init(const control_system_config_t *config)
     ESP_ERROR_CHECK(pi_controller_init(&cfg.pi_config));
     ESP_ERROR_CHECK(kinematics_init(&cfg.kinematics_config));
     ESP_ERROR_CHECK(position_controller_init(&cfg.position_controller_config));
+    ESP_ERROR_CHECK(tcp_kinematics_init(&cfg.tcp_kinematics_config));
+    ESP_ERROR_CHECK(position_controller_tcp_init(&cfg.position_controller_tcp_config));
 
     // Set the control system initialized bit in the event group
     xEventGroupSetBits(control_system_event_group, CONTROL_SYSTEM_INITIALIZED_BIT);
@@ -97,6 +99,10 @@ void control_system_task(void *arg)
 
         // Forward kinematics and odometry: wheel velocities -> robot velocity -> pose (P04)
         kinematics_calc_fw_kin_odom(qd, xi, xid);
+
+        // TCP position in the global frame (P06)
+        float r_tcp[2];
+        tcp_kinematics_calc_position(xi, r_tcp);
 
         // 2. Integrator of the PI controller: only active while the motors are enabled (SL_ACTIVE)
         const safety_level_t level = safety_system_get_level();
@@ -163,6 +169,29 @@ void control_system_task(void *arg)
             pi_controller_calc_Q(qd, qd_d, Q);
             break;
         }
+        case CONTROL_SYSTEM_MODE_P06_TCP:
+        {
+            // P06: TCP position -> TCP position controller -> TCP velocity (robot frame)
+            //      -> inverse TCP kinematics -> robot velocity -> inverse kinematics -> PI controller
+            float v_tcp_R[2];
+            float xid_d[3];
+            float qd_d[2];
+            position_controller_tcp_run(r_tcp, xi[2], v_tcp_R);
+            tcp_kinematics_calc_inv_kin(v_tcp_R, xid_d);
+
+            // Limit the rotational velocity: scale the whole velocity, so the TCP keeps its direction
+            const float omega_max = cfg.position_controller_tcp_config.max_angular_velocity;
+            if (fabsf(xid_d[2]) > omega_max)
+            {
+                const float scale = omega_max / fabsf(xid_d[2]);
+                xid_d[0] *= scale;
+                xid_d[2] *= scale;
+            }
+
+            kinematics_calc_inv_kin(xid_d, qd_d);
+            pi_controller_calc_Q(qd, qd_d, Q);
+            break;
+        }
         case CONTROL_SYSTEM_MODE_P04_ODOMETRY: // P04.1: robot is pushed by hand, no force
         default:
             Q[0] = 0.0f;
@@ -187,7 +216,16 @@ void control_system_task(void *arg)
         if (cycle_counter % telemetry_cycles == 0)
         {
             const float v = cosf(xi[2]) * xid[0] + sinf(xi[2]) * xid[1]; // Translational velocity in the robot frame
-            udp_interface_add_control_sample(q, xi, v, xid[2]);
+            if (cfg.control_mode == CONTROL_SYSTEM_MODE_P06_TCP)
+            {
+                // P06: plot the TCP position instead of the robot position (phi stays the robot orientation)
+                const float xi_tcp[3] = {r_tcp[0], r_tcp[1], xi[2]};
+                udp_interface_add_control_sample(q, xi_tcp, v, xid[2]);
+            }
+            else
+            {
+                udp_interface_add_control_sample(q, xi, v, xid[2]);
+            }
         }
         cycle_counter++;
 
@@ -200,4 +238,37 @@ void control_system_task(void *arg)
     ESP_ERROR_CHECK(safety_system_unregister_task());
     ESP_LOGI(TAG, "Control system task finished.");
     vTaskDelete(NULL);
+}
+
+void control_system_set_target(const float xi_d[3])
+{
+    if (cfg.control_mode == CONTROL_SYSTEM_MODE_P06_TCP)
+    {
+        position_controller_tcp_set_target(xi_d); // Only x and y are used
+    }
+    else
+    {
+        position_controller_set_target(xi_d);
+    }
+}
+
+bool control_system_is_target_reached(void)
+{
+    if (cfg.control_mode == CONTROL_SYSTEM_MODE_P06_TCP)
+    {
+        return position_controller_tcp_is_target_reached();
+    }
+    return position_controller_is_target_reached();
+}
+
+void control_system_abort_target(void)
+{
+    if (cfg.control_mode == CONTROL_SYSTEM_MODE_P06_TCP)
+    {
+        position_controller_tcp_abort();
+    }
+    else
+    {
+        position_controller_abort();
+    }
 }

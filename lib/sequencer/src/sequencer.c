@@ -12,7 +12,7 @@
 #include <freertos/semphr.h>
 #include <safety_system.h>
 #include <esp_log.h>
-#include "position_controller_diff_drive.h"
+#include "control_system.h"
 
 static const char *TAG = "Sequencer"; /**< Tag for logging purposes */
 
@@ -354,7 +354,7 @@ void sequencer_task(void *arg)
                     if (step_initialized)
                     {
                         // The target was already handed over to the position controller
-                        position_controller_abort();
+                        control_system_abort_target();
                     }
                     step_in_progress = false;
                     step_initialized = false;
@@ -368,13 +368,13 @@ void sequencer_task(void *arg)
                     ESP_LOGI(TAG, "Executing MOVE_TO step: x=%.3f m, y=%.3f m, phi=%.3f rad",
                              current_step.move_to.x, current_step.move_to.y, current_step.move_to.phi);
                     const float xi_d[3] = {current_step.move_to.x, current_step.move_to.y, current_step.move_to.phi};
-                    position_controller_set_target(xi_d);
+                    control_system_set_target(xi_d);
                     step_initialized = true;
                     break;
                 }
                 // Check if the target has been reached. The step stays active until then.
                 bool target_reached = false;
-                target_reached = position_controller_is_target_reached();
+                target_reached = control_system_is_target_reached();
                 if (target_reached)
                 {
                     ESP_LOGI(TAG, "MOVE_TO step completed.");

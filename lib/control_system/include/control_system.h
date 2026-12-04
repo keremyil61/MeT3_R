@@ -32,6 +32,9 @@
 #include "pi_controller.h"
 #include "kinematics.h"
 #include "position_controller_diff_drive.h"
+#include "tcp_kinematics.h"
+#include "position_controller_tcp.h"
+#include <stdbool.h>
 /* Add other necessary includes here */
 
 /**
@@ -45,6 +48,7 @@ typedef enum
     CONTROL_SYSTEM_MODE_P04_ODOMETRY = 41,      /**< P04.1: forward kinematics and odometry, no motor voltage */
     CONTROL_SYSTEM_MODE_P04_INV_KIN = 42,       /**< P04.2: inverse kinematics with a constant test velocity */
     CONTROL_SYSTEM_MODE_P05_POSITION = 50,      /**< P05: position control in the cartesian space (target via sequencer MOVE_TO) */
+    CONTROL_SYSTEM_MODE_P06_TCP = 60,           /**< P06: TCP position control (target via sequencer MOVE_TO, phi ignored) */
 } control_system_mode_t;
 
 /**
@@ -64,6 +68,8 @@ typedef struct
     pi_controller_config_t pi_config;          /**< Configuration for the PI velocity controller */
     kinematics_config_t kinematics_config;     /**< Configuration for the kinematics */
     position_controller_config_t position_controller_config; /**< Configuration for the position controller (P05) */
+    tcp_kinematics_config_t tcp_kinematics_config;           /**< Configuration for the TCP kinematics (P06) */
+    position_controller_tcp_config_t position_controller_tcp_config; /**< Configuration for the TCP position controller (P06) */
     /* Add other configuration structures here */
 } control_system_config_t;
 
@@ -90,3 +96,22 @@ esp_err_t control_system_init(const control_system_config_t *config);
  * @param arg Argument passed to the task (not used).
  */
 void control_system_task(void *arg);
+
+/**
+ * @brief Hands a target pose over to the position controller of the active mode (called by the sequencer).
+ * P05: robot pose [x, y, phi]; P06: TCP position [x, y], phi is ignored.
+ * @param xi_d Target in the global frame [x, y, phi] [m, m, rad].
+ */
+void control_system_set_target(const float xi_d[3]);
+
+/**
+ * @brief Checks if the position controller of the active mode has reached its target.
+ * @return true if the target is reached (always true in modes without position control).
+ */
+bool control_system_is_target_reached(void);
+
+/**
+ * @brief Aborts the motion of the position controller of the active mode.
+ */
+void control_system_abort_target(void);
+

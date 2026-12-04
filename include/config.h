@@ -22,7 +22,8 @@
 #define CONTROL_MODE_P04_ODOMETRY 41                /**< P04.1: forward kinematics and odometry, motors without voltage (push by hand) */
 #define CONTROL_MODE_P04_INV_KIN 42                 /**< P04.2: inverse kinematics, robot drives with P04_TEST_V / P04_TEST_OMEGA */
 #define CONTROL_MODE_P05_POSITION 50                /**< P05: position control in the cartesian space, target pose via MOVE_TO in the web GUI */
-#define CONTROL_MODE CONTROL_MODE_P05_POSITION     /**< Active mode */
+#define CONTROL_MODE_P06_TCP 60                     /**< P06: TCP position control, target via MOVE_TO in the web GUI (phi is ignored) */
+#define CONTROL_MODE CONTROL_MODE_P06_TCP          /**< Active mode */
 
 // Test velocities for P04.2 (robot frame): test 1 straight ahead, test 2 rotation on the spot
 #define P04_TEST_V 0.0f    /**< Translational velocity [m/s] */
@@ -99,6 +100,14 @@
 #define POSITION_CONTROLLER_ORIENTATION_TOLERANCE 0.05f /**< Target orientation reached within [rad] (approx. 3 deg) */
 #define POSITION_CONTROLLER_MAX_V 0.20f                 /**< Max. translational velocity [m/s] */
 #define POSITION_CONTROLLER_MAX_OMEGA 2.0f              /**< Max. rotational velocity [rad/s] */
+
+// End effector (TCP) for P06: point 10 cm in front of the wheel axis
+#define TCP_R_X 0.10f                    /**< x position of the TCP in the robot frame [m] (must not be 0) */
+#define TCP_R_Y 0.0f                     /**< y position of the TCP in the robot frame [m] */
+#define TCP_CONTROLLER_KP 1.0f           /**< Gain of the TCP position controller [1/s], much slower than the inner PI loop */
+#define TCP_CONTROLLER_MAX_V 0.15f       /**< Max. TCP velocity [m/s] */
+#define TCP_CONTROLLER_MAX_OMEGA 2.0f    /**< Max. rotational velocity of the robot [rad/s] */
+#define TCP_CONTROLLER_TOLERANCE 0.01f   /**< Target reached within [m] */
 
 // Velocity setpoint (P03.2): one revolution of the setpoint wheel = maximum velocity
 #define WHEEL_MAX_VELOCITY (MOTOR_MODEL_MAX_VELOCITY / MOTOR_MODEL_TRANSMISSION_RATIO)                          /**< Max. wheel velocity [m/s] (approx. 0.84 m/s) */
