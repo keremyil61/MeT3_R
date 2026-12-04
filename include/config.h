@@ -21,7 +21,8 @@
 #define CONTROL_MODE_P03_VELOCITY 32                /**< P03.2: position of the left wheel = velocity setpoint of the right wheel (PI) */
 #define CONTROL_MODE_P04_ODOMETRY 41                /**< P04.1: forward kinematics and odometry, motors without voltage (push by hand) */
 #define CONTROL_MODE_P04_INV_KIN 42                 /**< P04.2: inverse kinematics, robot drives with P04_TEST_V / P04_TEST_OMEGA */
-#define CONTROL_MODE CONTROL_MODE_P04_INV_KIN     /**< Active mode */
+#define CONTROL_MODE_P05_POSITION 50                /**< P05: position control in the cartesian space, target pose via MOVE_TO in the web GUI */
+#define CONTROL_MODE CONTROL_MODE_P05_POSITION     /**< Active mode */
 
 // Test velocities for P04.2 (robot frame): test 1 straight ahead, test 2 rotation on the spot
 #define P04_TEST_V 0.0f    /**< Translational velocity [m/s] */
@@ -89,6 +90,15 @@
 #define PI_CONTROLLER_KI (CONTROLLER_OMEGA_0 * CONTROLLER_OMEGA_0)        /**< ki = omega_0^2 = 3858 [1/s^2] */
 #define WHEEL_MAX_FORCE (0.100f / MOTOR_MODEL_WHEEL_RADIUS)                /**< Max. intermittent force at the wheel [N] (100 mNm / r = 2.5 N) */
 #define PI_CONTROLLER_INTEGRAL_LIMIT (WHEEL_MAX_FORCE / (WHEEL_MASS * PI_CONTROLLER_KI)) /**< Integral limit [m]: the I part alone can just reach the max. force */
+
+// Position controller for the differential drive (P05), algorithm 3.3 in the script
+#define POSITION_CONTROLLER_K1 0.5f                     /**< k1 > 0: translational velocity [1/s] */
+#define POSITION_CONTROLLER_K2 2.0f                     /**< k2 > 0: rotational velocity [1/s] */
+#define POSITION_CONTROLLER_K3 1.0f                     /**< k3 > 0: approach manoeuvre for the target orientation [-] */
+#define POSITION_CONTROLLER_POSITION_TOLERANCE 0.01f    /**< Target position reached within [m] */
+#define POSITION_CONTROLLER_ORIENTATION_TOLERANCE 0.05f /**< Target orientation reached within [rad] (approx. 3 deg) */
+#define POSITION_CONTROLLER_MAX_V 0.20f                 /**< Max. translational velocity [m/s] */
+#define POSITION_CONTROLLER_MAX_OMEGA 2.0f              /**< Max. rotational velocity [rad/s] */
 
 // Velocity setpoint (P03.2): one revolution of the setpoint wheel = maximum velocity
 #define WHEEL_MAX_VELOCITY (MOTOR_MODEL_MAX_VELOCITY / MOTOR_MODEL_TRANSMISSION_RATIO)                          /**< Max. wheel velocity [m/s] (approx. 0.84 m/s) */

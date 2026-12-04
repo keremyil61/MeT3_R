@@ -122,6 +122,15 @@ void app_main()
             .dt = CONTROL_SYSTEM_TASK_PERIOD_S,
             .wheel_distance = ROBOT_WHEEL_DISTANCE,
         },
+        .position_controller_config = {
+            .k1 = POSITION_CONTROLLER_K1,
+            .k2 = POSITION_CONTROLLER_K2,
+            .k3 = POSITION_CONTROLLER_K3,
+            .position_tolerance = POSITION_CONTROLLER_POSITION_TOLERANCE,
+            .orientation_tolerance = POSITION_CONTROLLER_ORIENTATION_TOLERANCE,
+            .max_linear_velocity_x = POSITION_CONTROLLER_MAX_V,
+            .max_angular_velocity = POSITION_CONTROLLER_MAX_OMEGA,
+        },
         .pi_config = {
             .dt = CONTROL_SYSTEM_TASK_PERIOD_S,
             .kp = PI_CONTROLLER_KP,

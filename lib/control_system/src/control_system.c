@@ -57,6 +57,7 @@ esp_err_t control_system_init(const control_system_config_t *config)
     ESP_ERROR_CHECK(pd_controller_init(&cfg.pd_config));
     ESP_ERROR_CHECK(pi_controller_init(&cfg.pi_config));
     ESP_ERROR_CHECK(kinematics_init(&cfg.kinematics_config));
+    ESP_ERROR_CHECK(position_controller_init(&cfg.position_controller_config));
 
     // Set the control system initialized bit in the event group
     xEventGroupSetBits(control_system_event_group, CONTROL_SYSTEM_INITIALIZED_BIT);
@@ -148,6 +149,17 @@ void control_system_task(void *arg)
             // P04.2: test velocity -> inverse kinematics -> wheel velocities -> PI controller
             float qd_d[2];
             kinematics_calc_inv_kin(cfg.test_xid_d, qd_d);
+            pi_controller_calc_Q(qd, qd_d, Q);
+            break;
+        }
+        case CONTROL_SYSTEM_MODE_P05_POSITION:
+        {
+            // P05: pose from odometry -> position controller -> robot velocity
+            //      -> inverse kinematics -> wheel velocities -> PI controller
+            float xid_d[3];
+            float qd_d[2];
+            position_controller_run(xi, xid_d);
+            kinematics_calc_inv_kin(xid_d, qd_d);
             pi_controller_calc_Q(qd, qd_d, Q);
             break;
         }

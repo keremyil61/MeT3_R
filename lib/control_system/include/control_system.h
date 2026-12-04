@@ -31,6 +31,7 @@
 #include "pd_controller.h"
 #include "pi_controller.h"
 #include "kinematics.h"
+#include "position_controller_diff_drive.h"
 /* Add other necessary includes here */
 
 /**
@@ -43,6 +44,7 @@ typedef enum
     CONTROL_SYSTEM_MODE_P03_VELOCITY = 32,      /**< P03.2: left wheel position = right wheel velocity setpoint (PI) */
     CONTROL_SYSTEM_MODE_P04_ODOMETRY = 41,      /**< P04.1: forward kinematics and odometry, no motor voltage */
     CONTROL_SYSTEM_MODE_P04_INV_KIN = 42,       /**< P04.2: inverse kinematics with a constant test velocity */
+    CONTROL_SYSTEM_MODE_P05_POSITION = 50,      /**< P05: position control in the cartesian space (target via sequencer MOVE_TO) */
 } control_system_mode_t;
 
 /**
@@ -61,6 +63,7 @@ typedef struct
     pd_controller_config_t pd_config;          /**< Configuration for the PD position controller */
     pi_controller_config_t pi_config;          /**< Configuration for the PI velocity controller */
     kinematics_config_t kinematics_config;     /**< Configuration for the kinematics */
+    position_controller_config_t position_controller_config; /**< Configuration for the position controller (P05) */
     /* Add other configuration structures here */
 } control_system_config_t;
 
