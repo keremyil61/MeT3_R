@@ -2,6 +2,7 @@ var control__system_8h =
 [
     [ "control_system_config_t", "structcontrol__system__config__t.html", "structcontrol__system__config__t" ],
     [ "control_system_mode_t", "control__system_8h.html#a64e6c8c9bc50a2044a08a02180adf44a", [
+      [ "CONTROL_SYSTEM_MODE_P01_TEST_SIGNAL", "control__system_8h.html#a64e6c8c9bc50a2044a08a02180adf44aabb4f99212cc3e6bc47dab40afd9478b8", null ],
       [ "CONTROL_SYSTEM_MODE_P02_FOLLOW", "control__system_8h.html#a64e6c8c9bc50a2044a08a02180adf44aa6468e765c9330576dec0413fe220c64a", null ],
       [ "CONTROL_SYSTEM_MODE_P03_STEER_BY_WIRE", "control__system_8h.html#a64e6c8c9bc50a2044a08a02180adf44aa2f1c6bfabe28e3886a061afb447aa21a", null ],
       [ "CONTROL_SYSTEM_MODE_P03_VELOCITY", "control__system_8h.html#a64e6c8c9bc50a2044a08a02180adf44aa2a50f0a7e93572209cb29c57ab81c4f1", null ],

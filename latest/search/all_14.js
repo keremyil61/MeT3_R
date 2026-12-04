@@ -49,5 +49,6 @@ var searchData=
   ['total_5fpackets_46',['total_packets',['../classudp__core_1_1LinkStats.html#a5863f03d132d51a907e6b1d15f1dc027',1,'udp_core::LinkStats']]],
   ['total_5fsamples_47',['total_samples',['../classudp__core_1_1LinkStats.html#ab76bdf059e5bbe794f6be8c4f2ce136e',1,'udp_core::LinkStats']]],
   ['transmission_5fratio_48',['transmission_ratio',['../structmotor__model__params__t.html#a2be283683f477599998b44f77b29afbc',1,'motor_model_params_t']]],
-  ['type_49',['type',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md9',1,'B. Adding a new sequencer step type'],['../structsequencer__step__t.html#a4e222f2e3c047cca88b6582f2e4ed661',1,'sequencer_step_t::type'],['../structtelemetry__sequencer__sample__t.html#a1d127017fb298b889f4ba24752d08b8e',1,'telemetry_sequencer_sample_t::type']]]
+  ['triangle_49',['triangle',['../control__system_8c.html#ad3c3f974b0666e4602a925411029453f',1,'control_system.c']]],
+  ['type_50',['type',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md9',1,'B. Adding a new sequencer step type'],['../structsequencer__step__t.html#a4e222f2e3c047cca88b6582f2e4ed661',1,'sequencer_step_t::type'],['../structtelemetry__sequencer__sample__t.html#a1d127017fb298b889f4ba24752d08b8e',1,'telemetry_sequencer_sample_t::type']]]
 ];

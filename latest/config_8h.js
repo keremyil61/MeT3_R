@@ -1,6 +1,7 @@
 var config_8h =
 [
     [ "CONTROL_MODE", "config_8h.html#abb5f39e481f34a236eda8c9dad1ce81d", null ],
+    [ "CONTROL_MODE_P01_TEST_SIGNAL", "config_8h.html#a26e9f2d0cd0c5cfdfdee6f20ba316512", null ],
     [ "CONTROL_MODE_P02_FOLLOW", "config_8h.html#adf900800f7413a87c37f1602922b2e1f", null ],
     [ "CONTROL_MODE_P03_STEER_BY_WIRE", "config_8h.html#affd277390870e3d6ef2190175b149906", null ],
     [ "CONTROL_MODE_P03_VELOCITY", "config_8h.html#af753afb237c68088ec7d81fef521e2a8", null ],

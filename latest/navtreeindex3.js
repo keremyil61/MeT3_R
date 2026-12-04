@@ -1,5 +1,8 @@
 var NAVTREEINDEX3 =
 {
+"templates_2motor__model_8h.html#aed80bdf30c8927f691771f84a655d327":[3,0,4,3,3],
+"templates_2motor__model_8h.html#afa27f04defb4b4e310ba9faa84c63f9f":[3,0,4,3,4],
+"templates_2motor__model_8h_source.html":[3,0,4,3],
 "templates_2pd__controller_8c.html":[3,0,4,4],
 "templates_2pd__controller_8c.html#a0b2320153f9625cfd97a04d89d7187a4":[3,0,4,4,2],
 "templates_2pd__controller_8c.html#a3f3983218d7fd6e75177af7008acfe05":[3,0,4,4,4],

@@ -151,6 +151,8 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:ad3c3f974b0666e4602a925411029453f" id="r_ad3c3f974b0666e4602a925411029453f"><td class="memItemLeft">static float&#160;</td><td class="memItemRight"><a class="el" href="#ad3c3f974b0666e4602a925411029453f">triangle</a> (float x)</td></tr>
+<tr class="memdesc:ad3c3f974b0666e4602a925411029453f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Triangle wave with period 1 and range [0, 1] (P01 test signal). triangle(0) = 0, triangle(0.5) = 1, triangle(1) = 0, ...  <br /></td></tr>
 <tr class="memitem:a837c209765b57d85c4e74e67bc44a5cc" id="r_a837c209765b57d85c4e74e67bc44a5cc"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a837c209765b57d85c4e74e67bc44a5cc">control_system_init</a> (const <a class="el" href="structcontrol__system__config__t.html">control_system_config_t</a> *config)</td></tr>
 <tr class="memdesc:a837c209765b57d85c4e74e67bc44a5cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the control system.  <br /></td></tr>
 <tr class="memitem:aa9017692b430fefd8da744d11fc1eeab" id="r_aa9017692b430fefd8da744d11fc1eeab"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa9017692b430fefd8da744d11fc1eeab">control_system_task</a> (void *arg)</td></tr>
@@ -319,6 +321,40 @@ Variables</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ad3c3f974b0666e4602a925411029453f" name="ad3c3f974b0666e4602a925411029453f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3c3f974b0666e4602a925411029453f">&#9670;&#160;</a></span>triangle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float triangle </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Triangle wave with period 1 and range [0, 1] (P01 test signal). triangle(0) = 0, triangle(0.5) = 1, triangle(1) = 0, ... </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Input value [-] </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Triangle wave value in the range [0, 1] </dd></dl>
 
 </div>
 </div>

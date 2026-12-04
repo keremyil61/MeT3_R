@@ -61,9 +61,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"encoder__driver_8c.html#a5a63734cb7c94cb462e976d29dede854",
-"position__controller__tcp_8h.html#a5856ba5edb35f7de7eed235332735527",
-"templates_2pd__controller_8c.html"
+"encoder__driver_8c.html#a2880fb407201cc1143b1d1fc96138031",
+"position__controller__tcp_8h.html",
+"templates_2motor__model_8h.html#aed80bdf30c8927f691771f84a655d327"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

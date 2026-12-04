@@ -164,12 +164,13 @@ Data Structures</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
 <tr class="memitem:a64e6c8c9bc50a2044a08a02180adf44a" id="r_a64e6c8c9bc50a2044a08a02180adf44a"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44a">control_system_mode_t</a> { <br />
-&#160;&#160;<a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aa6468e765c9330576dec0413fe220c64a">CONTROL_SYSTEM_MODE_P02_FOLLOW</a> = 2
+&#160;&#160;<a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aabb4f99212cc3e6bc47dab40afd9478b8">CONTROL_SYSTEM_MODE_P01_TEST_SIGNAL</a> = 1
+, <a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aa6468e765c9330576dec0413fe220c64a">CONTROL_SYSTEM_MODE_P02_FOLLOW</a> = 2
 , <a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aa2f1c6bfabe28e3886a061afb447aa21a">CONTROL_SYSTEM_MODE_P03_STEER_BY_WIRE</a> = 31
 , <a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aa2a50f0a7e93572209cb29c57ab81c4f1">CONTROL_SYSTEM_MODE_P03_VELOCITY</a> = 32
-, <a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aae626e1ce46a056f16affa58a8ceb3a7b">CONTROL_SYSTEM_MODE_P04_ODOMETRY</a> = 41
 , <br />
-&#160;&#160;<a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aa106beddbae7684b20ae476c22d34ebe7">CONTROL_SYSTEM_MODE_P04_INV_KIN</a> = 42
+&#160;&#160;<a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aae626e1ce46a056f16affa58a8ceb3a7b">CONTROL_SYSTEM_MODE_P04_ODOMETRY</a> = 41
+, <a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aa106beddbae7684b20ae476c22d34ebe7">CONTROL_SYSTEM_MODE_P04_INV_KIN</a> = 42
 , <a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aa4bda47123b5118364b3bf9014d8fe6eb">CONTROL_SYSTEM_MODE_P05_POSITION</a> = 50
 , <a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aa1eff7bcb023edbd6613f9f9ce4559687">CONTROL_SYSTEM_MODE_P06_TCP</a> = 60
 <br />
@@ -205,9 +206,9 @@ Functions</h2></td></tr>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Start the control system task</span></div>
 <div class="line">xTaskCreate(<a class="code hl_function" href="#aa9017692b430fefd8da744d11fc1eeab">control_system_task</a>, <span class="stringliteral">&quot;control_system_task&quot;</span>, 4096, NULL, 5, NULL);</div>
-<div class="ttc" id="acontrol__system_8h_html_a837c209765b57d85c4e74e67bc44a5cc"><div class="ttname"><a href="#a837c209765b57d85c4e74e67bc44a5cc">control_system_init</a></div><div class="ttdeci">esp_err_t control_system_init(const control_system_config_t *config)</div><div class="ttdoc">Initializes the control system.</div><div class="ttdef"><b>Definition</b> control_system.c:26</div></div>
-<div class="ttc" id="acontrol__system_8h_html_aa9017692b430fefd8da744d11fc1eeab"><div class="ttname"><a href="#aa9017692b430fefd8da744d11fc1eeab">control_system_task</a></div><div class="ttdeci">void control_system_task(void *arg)</div><div class="ttdoc">Control system task.</div><div class="ttdef"><b>Definition</b> control_system.c:70</div></div>
-<div class="ttc" id="astructcontrol__system__config__t_html"><div class="ttname"><a href="structcontrol__system__config__t.html">control_system_config_t</a></div><div class="ttdoc">Control system configuration structure.</div><div class="ttdef"><b>Definition</b> control_system.h:58</div></div>
+<div class="ttc" id="acontrol__system_8h_html_a837c209765b57d85c4e74e67bc44a5cc"><div class="ttname"><a href="#a837c209765b57d85c4e74e67bc44a5cc">control_system_init</a></div><div class="ttdeci">esp_err_t control_system_init(const control_system_config_t *config)</div><div class="ttdoc">Initializes the control system.</div><div class="ttdef"><b>Definition</b> control_system.c:38</div></div>
+<div class="ttc" id="acontrol__system_8h_html_aa9017692b430fefd8da744d11fc1eeab"><div class="ttname"><a href="#aa9017692b430fefd8da744d11fc1eeab">control_system_task</a></div><div class="ttdeci">void control_system_task(void *arg)</div><div class="ttdoc">Control system task.</div><div class="ttdef"><b>Definition</b> control_system.c:82</div></div>
+<div class="ttc" id="astructcontrol__system__config__t_html"><div class="ttname"><a href="structcontrol__system__config__t.html">control_system_config_t</a></div><div class="ttdoc">Control system configuration structure.</div><div class="ttdef"><b>Definition</b> control_system.h:59</div></div>
 </div><!-- fragment --> </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
 <a id="a64e6c8c9bc50a2044a08a02180adf44a" name="a64e6c8c9bc50a2044a08a02180adf44a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a64e6c8c9bc50a2044a08a02180adf44a">&#9670;&#160;</a></span>control_system_mode_t</h2>
@@ -223,7 +224,9 @@ Functions</h2></td></tr>
 
 <p>Operating mode of the control system (which exercise runs in the control loop). </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a64e6c8c9bc50a2044a08a02180adf44aa6468e765c9330576dec0413fe220c64a" name="a64e6c8c9bc50a2044a08a02180adf44aa6468e765c9330576dec0413fe220c64a"></a>CONTROL_SYSTEM_MODE_P02_FOLLOW&#160;</td><td class="fielddoc"><p>P02: right wheel follows the left wheel (PD position control) </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a64e6c8c9bc50a2044a08a02180adf44aabb4f99212cc3e6bc47dab40afd9478b8" name="a64e6c8c9bc50a2044a08a02180adf44aabb4f99212cc3e6bc47dab40afd9478b8"></a>CONTROL_SYSTEM_MODE_P01_TEST_SIGNAL&#160;</td><td class="fielddoc"><p>P01: send the encoder angles, set the test voltages sin / triangle </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a64e6c8c9bc50a2044a08a02180adf44aa6468e765c9330576dec0413fe220c64a" name="a64e6c8c9bc50a2044a08a02180adf44aa6468e765c9330576dec0413fe220c64a"></a>CONTROL_SYSTEM_MODE_P02_FOLLOW&#160;</td><td class="fielddoc"><p>P02: right wheel follows the left wheel (PD position control) </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a64e6c8c9bc50a2044a08a02180adf44aa2f1c6bfabe28e3886a061afb447aa21a" name="a64e6c8c9bc50a2044a08a02180adf44aa2f1c6bfabe28e3886a061afb447aa21a"></a>CONTROL_SYSTEM_MODE_P03_STEER_BY_WIRE&#160;</td><td class="fielddoc"><p>P03.1: both wheels follow each other (steer-by-wire) </p>
 </td></tr>
