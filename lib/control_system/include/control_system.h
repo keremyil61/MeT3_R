@@ -29,18 +29,33 @@
 #include "motor_driver.h"
 #include "motor_model.h"
 #include "pd_controller.h"
+#include "pi_controller.h"
 /* Add other necessary includes here */
+
+/**
+ * @brief Operating mode of the control system (which exercise runs in the control loop)
+ */
+typedef enum
+{
+    CONTROL_SYSTEM_MODE_P02_FOLLOW = 2,         /**< P02: right wheel follows the left wheel (PD position control) */
+    CONTROL_SYSTEM_MODE_P03_STEER_BY_WIRE = 31, /**< P03.1: both wheels follow each other (steer-by-wire) */
+    CONTROL_SYSTEM_MODE_P03_VELOCITY = 32,      /**< P03.2: left wheel position = right wheel velocity setpoint (PI) */
+} control_system_mode_t;
 
 /**
  * @brief Control system configuration structure
  */
 typedef struct
 {
+    control_system_mode_t control_mode;        /**< Exercise that runs in the control loop */
+    float velocity_setpoint_gain;              /**< P03.2: velocity setpoint per setpoint wheel travel [1/s] */
+    float max_wheel_velocity;                  /**< Maximum wheel velocity [m/s] (motor no-load speed at nominal voltage) */
     uint32_t task_period_ms;                   /**< Control system task period in milliseconds */
     encoder_driver_config_t encoder_config;    /**< Configuration for the encoder driver */
     motor_driver_config_t motor_driver_config; /**< Configuration for the motor driver */
     motor_model_config_t motor_model_config;   /**< Configuration for the motor model */
     pd_controller_config_t pd_config;          /**< Configuration for the PD position controller */
+    pi_controller_config_t pi_config;          /**< Configuration for the PI velocity controller */
     /* Add other configuration structures here */
 } control_system_config_t;
 

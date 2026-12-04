@@ -84,11 +84,16 @@ void app_main()
         },
     };
 
-    // Mass matrix for the PD controller (P02: only the right wheel is controlled -> 1x1)
+    // Mass matrix for the PD and PI controllers (2x2, one row per wheel, no coupling)
     // Test on the bench with the wheels in the air -> effective mass of a free wheel, not the robot mass
-    static const float pd_mass_matrix[1] = {WHEEL_MASS_IN_AIR};
+    static const float wheel_mass_matrix[4] = {
+        WHEEL_MASS_IN_AIR, 0.0f,
+        0.0f, WHEEL_MASS_IN_AIR};
 
     const control_system_config_t control_config = {
+        .control_mode = (control_system_mode_t)CONTROL_MODE,
+        .velocity_setpoint_gain = VELOCITY_SETPOINT_GAIN,
+        .max_wheel_velocity = WHEEL_MAX_VELOCITY,
         .task_period_ms = CONTROL_SYSTEM_TASK_PERIOD_MS,
         .encoder_config = {
             .enc_A_pulses_per_revolution = ENCODER_DRIVER_ENC_A_PPR,
@@ -109,8 +114,16 @@ void app_main()
             .dt = CONTROL_SYSTEM_TASK_PERIOD_S,
             .kp = PD_CONTROLLER_KP,
             .kd = PD_CONTROLLER_KD,
-            .M = pd_mass_matrix,
-            .dim = 1,
+            .M = wheel_mass_matrix,
+            .dim = 2,
+        },
+        .pi_config = {
+            .dt = CONTROL_SYSTEM_TASK_PERIOD_S,
+            .kp = PI_CONTROLLER_KP,
+            .ki = PI_CONTROLLER_KI,
+            .integral_limit = PI_CONTROLLER_INTEGRAL_LIMIT,
+            .M = wheel_mass_matrix,
+            .dim = 2,
         },
     };
     ESP_ERROR_CHECK(control_system_init(&control_config));

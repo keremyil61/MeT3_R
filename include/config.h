@@ -14,6 +14,13 @@
 
 #pragma once
 
+// Operating mode of the control system: select which exercise runs (requires a new upload)
+// Values: see control_system_mode_t in control_system.h (2 = P02, 31 = P03.1 steer-by-wire, 32 = P03.2 velocity)
+#define CONTROL_MODE_P02_FOLLOW 2                   /**< P02: right wheel follows the left wheel (PD position control) */
+#define CONTROL_MODE_P03_STEER_BY_WIRE 31           /**< P03.1: both wheels follow each other (steer-by-wire) */
+#define CONTROL_MODE_P03_VELOCITY 32                /**< P03.2: position of the left wheel = velocity setpoint of the right wheel (PI) */
+#define CONTROL_MODE CONTROL_MODE_P03_VELOCITY /**< Active mode */
+
 // Safety system configuration constants
 #define SAFETY_SYSTEM_TASK_PERIOD_MS 1     /**< Safety system task period [ms] */
 #define SAFETY_SYSTEM_EVENT_QUEUE_LENGTH 3 /**< Safety system event queue length [-] */
@@ -35,7 +42,7 @@
 // Motor driver configuration constants
 #define MOTOR_DRIVER_BUS_VOLTAGE_UPDATE_PERIOD_MS 10000 /**< Bus voltage update period [ms] */
 #define MOTOR_DRIVER_MIN_BUS_VOLTAGE 5.0f               /**< Minimum bus voltage [V] */
-#define MOTOR_DRIVER_MOTOR_A_FREE_SPIN true             /**< Motor A free spin configuration */
+#define MOTOR_DRIVER_MOTOR_A_FREE_SPIN (CONTROL_MODE == CONTROL_MODE_P02_FOLLOW || CONTROL_MODE == CONTROL_MODE_P03_VELOCITY) /**< Motor A free spin: only when the left wheel is the setpoint wheel */
 #define MOTOR_DRIVER_MOTOR_B_FREE_SPIN false            /**< Motor B free spin configuration */
 
 // Motor model configuration constants (P02)
@@ -67,6 +74,16 @@
 // PD position controller configuration constants (P02), cascaded kinematic form
 #define PD_CONTROLLER_KP (CONTROLLER_OMEGA_0 / (2.0f * CONTROLLER_DAMPING)) /**< kp = omega_0 / (2 D) = 44.4 [1/s] */
 #define PD_CONTROLLER_KD (2.0f * CONTROLLER_DAMPING * CONTROLLER_OMEGA_0)  /**< kd = 2 D omega_0 = 87.0 [1/s] */
+
+// PI velocity controller configuration constants (P03), kinematic form
+#define PI_CONTROLLER_KP (2.0f * CONTROLLER_DAMPING * CONTROLLER_OMEGA_0) /**< kp = 2 D omega_0 = 87.0 [1/s] */
+#define PI_CONTROLLER_KI (CONTROLLER_OMEGA_0 * CONTROLLER_OMEGA_0)        /**< ki = omega_0^2 = 3858 [1/s^2] */
+#define WHEEL_MAX_FORCE (0.100f / MOTOR_MODEL_WHEEL_RADIUS)                /**< Max. intermittent force at the wheel [N] (100 mNm / r = 2.5 N) */
+#define PI_CONTROLLER_INTEGRAL_LIMIT (WHEEL_MAX_FORCE / (WHEEL_MASS_IN_AIR * PI_CONTROLLER_KI)) /**< Integral limit [m]: the I part alone can just reach the max. force */
+
+// Velocity setpoint (P03.2): one revolution of the setpoint wheel = maximum velocity
+#define WHEEL_MAX_VELOCITY (MOTOR_MODEL_MAX_VELOCITY / MOTOR_MODEL_TRANSMISSION_RATIO)                          /**< Max. wheel velocity [m/s] (approx. 0.84 m/s) */
+#define VELOCITY_SETPOINT_GAIN (WHEEL_MAX_VELOCITY / (2.0f * 3.14159265f * MOTOR_MODEL_WHEEL_RADIUS))          /**< Velocity setpoint per setpoint wheel travel [1/s] */
 
 // Control system configuration constants
 #define CONTROL_SYSTEM_TASK_PERIOD_MS 5                                               /**< Control system task period [ms] */

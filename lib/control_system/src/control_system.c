@@ -55,6 +55,7 @@ esp_err_t control_system_init(const control_system_config_t *config)
     ESP_ERROR_CHECK(motor_driver_init(&cfg.motor_driver_config));
     ESP_ERROR_CHECK(motor_model_init(&cfg.motor_model_config));
     ESP_ERROR_CHECK(pd_controller_init(&cfg.pd_config));
+    ESP_ERROR_CHECK(pi_controller_init(&cfg.pi_config));
 
     // Set the control system initialized bit in the event group
     xEventGroupSetBits(control_system_event_group, CONTROL_SYSTEM_INITIALIZED_BIT);
@@ -81,6 +82,7 @@ void control_system_task(void *arg)
     // Number of control cycles between two telemetry samples (100 ms / 5 ms = 20)
     const uint32_t telemetry_cycles = TELEMETRY_PERIOD_MS / cfg.task_period_ms;
     uint32_t cycle_counter = 0;
+    safety_level_t previous_level = SL_OFF; // Safety level of the previous cycle (for the integrator reset)
 
     while (!safety_system_is_shutting_down())
     {
@@ -89,14 +91,64 @@ void control_system_task(void *arg)
         motor_model_calc_q(shaft_angles, q);
         motor_model_calc_qd(q, qd);
 
-        // 2. P02 test: the left wheel (A) is turned by hand and is the setpoint for the right wheel (B)
-        const float q_d_right = q[0];
-        pd_controller_calc_Q(&q[1], &q_d_right, &Q[1]);
-        Q[0] = 0.0f; // Left wheel is not controlled
+        // 2. Integrator of the PI controller: only active while the motors are enabled (SL_ACTIVE)
+        const safety_level_t level = safety_system_get_level();
+        if (level == SL_ACTIVE)
+        {
+            if (previous_level != SL_ACTIVE)
+            {
+                pi_controller_reset_integrator();  // Start without an old error -> no jerk
+                pi_controller_enable_integrator();
+            }
+        }
+        else
+        {
+            pi_controller_disable_integrator(); // Motors disabled -> error would only wind up
+        }
+        previous_level = level;
 
-        // 3. Motor model: force and velocity -> voltage
+        // 3. Controller of the selected exercise -> forces Q at the wheels
+        bool left_is_setpoint_wheel = false; // Left wheel only gives the setpoint and is not driven
+        switch (cfg.control_mode)
+        {
+        case CONTROL_SYSTEM_MODE_P02_FOLLOW:
+        {
+            // P02: the right wheel follows the position of the left wheel (left wheel: e = 0 -> Q = 0)
+            const float q_d[2] = {q[0], q[0]};
+            pd_controller_calc_Q(q, q_d, Q);
+            left_is_setpoint_wheel = true;
+            break;
+        }
+        case CONTROL_SYSTEM_MODE_P03_STEER_BY_WIRE:
+        {
+            // P03.1: each wheel follows the position of the other wheel: q_d = [0 1; 1 0] * q
+            const float q_d[2] = {q[1], q[0]};
+            pd_controller_calc_Q(q, q_d, Q);
+            break;
+        }
+        case CONTROL_SYSTEM_MODE_P03_VELOCITY:
+        {
+            // P03.2: position of the left wheel = velocity setpoint of the right wheel
+            // One revolution of the left wheel = maximum velocity, beyond that the setpoint is limited
+            float qd_d_right = cfg.velocity_setpoint_gain * q[0];
+            qd_d_right = fmaxf(-cfg.max_wheel_velocity, fminf(qd_d_right, cfg.max_wheel_velocity));
+            const float qd_d[2] = {qd[0], qd_d_right};
+            pi_controller_calc_Q(qd, qd_d, Q);
+            left_is_setpoint_wheel = true;
+            break;
+        }
+        default:
+            Q[0] = 0.0f;
+            Q[1] = 0.0f;
+            break;
+        }
+
+        // Motor model: force and velocity -> voltage
         motor_model_calc_voltage(Q, qd, U);
-        U[0] = 0.0f; // Left motor stays without voltage (free spin, see config.h)
+        if (left_is_setpoint_wheel)
+        {
+            U[0] = 0.0f; // Left motor is in free spin (see config.h)
+        }
         motor_driver_set_voltage(U);
 
         // 4. Every 100 ms: send the joint positions to the host PC
