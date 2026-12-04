@@ -6,6 +6,25 @@
 
 This repo serves as a template for the MeT3_R practica. It contains the starter code to programm a mobile differential-drive robot educational platform built on the **Waveshare General Driver for Robots (ESP32-WROOM-32UE)** with **ESP-IDF** and **PlatformIO**.
 
+## MeT3_R Praktika – Lösung Kerem Yilmaz
+
+Alle sechs Praktika laufen in derselben Firmware. Welches Praktikum aktiv ist, wählt die Konstante `CONTROL_MODE` in `include/config.h` (danach neu flashen). Jeder Stand ist zusätzlich mit einem Git-Tag `P01` … `P06` markiert.
+
+| Praktikum | `CONTROL_MODE` | Was läuft | Wichtigste Dateien |
+|---|---|---|---|
+| P01 | – (Tag `P01`) | Encoder alle 100 ms senden, Testspannung sin/Dreieck | `lib/control_system/src/control_system.c` |
+| P02 | `CONTROL_MODE_P02_FOLLOW` | Rechtes Rad folgt dem linken (PD-Positionsregler) | `motor_model.c`, `pd_controller.c` |
+| P03.1 | `CONTROL_MODE_P03_STEER_BY_WIRE` | Beide Räder folgen sich gegenseitig | `pd_controller.c` (dim = 2) |
+| P03.2 | `CONTROL_MODE_P03_VELOCITY` | Linkes Rad = Sollgeschwindigkeit rechts (PI-Regler) | `pi_controller.c` |
+| P04.1 | `CONTROL_MODE_P04_ODOMETRY` | Vorwärtskinematik und Odometrie, Roboter von Hand schieben | `kinematics.c` |
+| P04.2 | `CONTROL_MODE_P04_INV_KIN` | Rückwärtskinematik, Testgeschwindigkeit `P04_TEST_V` / `P04_TEST_OMEGA` | `kinematics.c` |
+| P05 | `CONTROL_MODE_P05_POSITION` | Sollpose über „Move to“ im Web-GUI anfahren (Algorithmus 3.3, k1–k3) | `position_controller_diff_drive.c`, `sequencer.c` |
+| P06 | `CONTROL_MODE_P06_TCP` | TCP (10 cm vor der Radachse) auf Sollposition über „Move to“ | `tcp_kinematics.c`, `position_controller_tcp.c` |
+
+**Regelkette (ab P05):** Odometrie → Positionsregler → Rückwärtskinematik → PI-Geschwindigkeitsregler → Motor-Modell → Motorspannung.
+
+**Parameter:** Motor Faulhaber 2619 S 006 SR, Getriebe 33:1, Rad Ø 80 mm, Radabstand 155 mm, Masse ca. 1 kg. Die Reglerparameter folgen aus dem Regeltakt (5 ms): ω0 = f / (4.6 · D), D = 0.7. Alle Werte stehen in `include/config.h`.
+
 ## Architecture Overview
 
 The core system is designed in four layers (Safety System, Control System, Sequencer, Hardware Abstraction Layer). In addition, the network interface enables the user to interact with the robot via telemetry. Solid lines indicate write operations, while dashed lines stand for read only.
