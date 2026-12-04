@@ -158,8 +158,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:aca61b2e39e2a62cb1cd37adf75a21369"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the UDP interface.  <br /></td></tr>
 <tr class="memitem:acb00a69ed1834fef3b06e3f2b5918780" id="r_acb00a69ed1834fef3b06e3f2b5918780"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acb00a69ed1834fef3b06e3f2b5918780">udp_interface_add_safety_sample</a> (<a class="el" href="safety__system_8h.html#a36ec13c049e81bc20e2010b1ce3f72c3">safety_level_t</a> safety_level)</td></tr>
 <tr class="memdesc:acb00a69ed1834fef3b06e3f2b5918780"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a telemetry safety sample to the queue.  <br /></td></tr>
-<tr class="memitem:ab42a36a8d3315123feffe418b13a7f91" id="r_ab42a36a8d3315123feffe418b13a7f91"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab42a36a8d3315123feffe418b13a7f91">udp_interface_add_control_sample</a> (float enc_A_pos, float enc_B_pos)</td></tr>
-<tr class="memdesc:ab42a36a8d3315123feffe418b13a7f91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a telemetry control sample to the queue.  <br /></td></tr>
+<tr class="memitem:aef2a45ee84692d43e928248d2bf37a4b" id="r_aef2a45ee84692d43e928248d2bf37a4b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aef2a45ee84692d43e928248d2bf37a4b">udp_interface_add_control_sample</a> (const float q[2], const float xi[3], float v, float omega)</td></tr>
+<tr class="memdesc:aef2a45ee84692d43e928248d2bf37a4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a telemetry control sample to the queue.  <br /></td></tr>
 <tr class="memitem:a5541540166f979fd40d84a4226135646" id="r_a5541540166f979fd40d84a4226135646"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5541540166f979fd40d84a4226135646">udp_interface_task</a> (void *arg)</td></tr>
 <tr class="memdesc:a5541540166f979fd40d84a4226135646"><td class="mdescLeft">&#160;</td><td class="mdescRight">UDP interface task.  <br /></td></tr>
 </table>
@@ -184,15 +184,15 @@ Functions</h2></td></tr>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Add telemetry samples</span></div>
 <div class="line"><a class="code hl_function" href="#acb00a69ed1834fef3b06e3f2b5918780">udp_interface_add_safety_sample</a>(safety_level);</div>
-<div class="line"><a class="code hl_function" href="#ab42a36a8d3315123feffe418b13a7f91">udp_interface_add_control_sample</a>(x, y, phi, v, omega);</div>
+<div class="line"><a class="code hl_function" href="#aef2a45ee84692d43e928248d2bf37a4b">udp_interface_add_control_sample</a>(x, y, phi, v, omega);</div>
 <div class="ttc" id="astructudp__interface__config__t_html"><div class="ttname"><a href="structudp__interface__config__t.html">udp_interface_config_t</a></div><div class="ttdoc">Configuration structure for the UDP interface.</div><div class="ttdef"><b>Definition</b> udp_interface.h:40</div></div>
-<div class="ttc" id="audp__interface_8h_html_a5541540166f979fd40d84a4226135646"><div class="ttname"><a href="#a5541540166f979fd40d84a4226135646">udp_interface_task</a></div><div class="ttdeci">void udp_interface_task(void *arg)</div><div class="ttdoc">UDP interface task.</div><div class="ttdef"><b>Definition</b> udp_interface.c:347</div></div>
-<div class="ttc" id="audp__interface_8h_html_ab42a36a8d3315123feffe418b13a7f91"><div class="ttname"><a href="#ab42a36a8d3315123feffe418b13a7f91">udp_interface_add_control_sample</a></div><div class="ttdeci">void udp_interface_add_control_sample(float enc_A_pos, float enc_B_pos)</div><div class="ttdoc">Add a telemetry control sample to the queue.</div><div class="ttdef"><b>Definition</b> udp_interface.c:254</div></div>
-<div class="ttc" id="audp__interface_8h_html_aca61b2e39e2a62cb1cd37adf75a21369"><div class="ttname"><a href="#aca61b2e39e2a62cb1cd37adf75a21369">udp_interface_init</a></div><div class="ttdeci">esp_err_t udp_interface_init(const udp_interface_config_t *config)</div><div class="ttdoc">Initialize the UDP interface.</div><div class="ttdef"><b>Definition</b> udp_interface.c:177</div></div>
-<div class="ttc" id="audp__interface_8h_html_acb00a69ed1834fef3b06e3f2b5918780"><div class="ttname"><a href="#acb00a69ed1834fef3b06e3f2b5918780">udp_interface_add_safety_sample</a></div><div class="ttdeci">void udp_interface_add_safety_sample(safety_level_t safety_level)</div><div class="ttdoc">Add a telemetry safety sample to the queue.</div><div class="ttdef"><b>Definition</b> udp_interface.c:240</div></div>
+<div class="ttc" id="audp__interface_8h_html_a5541540166f979fd40d84a4226135646"><div class="ttname"><a href="#a5541540166f979fd40d84a4226135646">udp_interface_task</a></div><div class="ttdeci">void udp_interface_task(void *arg)</div><div class="ttdoc">UDP interface task.</div><div class="ttdef"><b>Definition</b> udp_interface.c:393</div></div>
+<div class="ttc" id="audp__interface_8h_html_aca61b2e39e2a62cb1cd37adf75a21369"><div class="ttname"><a href="#aca61b2e39e2a62cb1cd37adf75a21369">udp_interface_init</a></div><div class="ttdeci">esp_err_t udp_interface_init(const udp_interface_config_t *config)</div><div class="ttdoc">Initialize the UDP interface.</div><div class="ttdef"><b>Definition</b> udp_interface.c:199</div></div>
+<div class="ttc" id="audp__interface_8h_html_acb00a69ed1834fef3b06e3f2b5918780"><div class="ttname"><a href="#acb00a69ed1834fef3b06e3f2b5918780">udp_interface_add_safety_sample</a></div><div class="ttdeci">void udp_interface_add_safety_sample(safety_level_t safety_level)</div><div class="ttdoc">Add a telemetry safety sample to the queue.</div><div class="ttdef"><b>Definition</b> udp_interface.c:262</div></div>
+<div class="ttc" id="audp__interface_8h_html_aef2a45ee84692d43e928248d2bf37a4b"><div class="ttname"><a href="#aef2a45ee84692d43e928248d2bf37a4b">udp_interface_add_control_sample</a></div><div class="ttdeci">void udp_interface_add_control_sample(const float q[2], const float xi[3], float v, float omega)</div><div class="ttdoc">Add a telemetry control sample to the queue.</div><div class="ttdef"><b>Definition</b> udp_interface.c:276</div></div>
 </div><!-- fragment --> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ab42a36a8d3315123feffe418b13a7f91" name="ab42a36a8d3315123feffe418b13a7f91"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab42a36a8d3315123feffe418b13a7f91">&#9670;&#160;</a></span>udp_interface_add_control_sample()</h2>
+<a id="aef2a45ee84692d43e928248d2bf37a4b" name="aef2a45ee84692d43e928248d2bf37a4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef2a45ee84692d43e928248d2bf37a4b">&#9670;&#160;</a></span>udp_interface_add_control_sample()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -200,12 +200,22 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">void udp_interface_add_control_sample </td>
           <td>(</td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>enc_A_pos</em></span>, </td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>q</em></span>[2], </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>enc_B_pos</em></span>&#160;)</td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>xi</em></span>[3], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>v</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>omega</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -214,8 +224,10 @@ Functions</h2></td></tr>
 <p>This function is called by the control system to add a new telemetry control sample. The sample will be sent to the host over UDP in the next batch.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">enc_A_pos</td><td>Encoder A position (rad) </td></tr>
-    <tr><td class="paramname">enc_B_pos</td><td>Encoder B position (rad) </td></tr>
+    <tr><td class="paramname">q</td><td>Wheel positions [m], index 0: left, index 1: right </td></tr>
+    <tr><td class="paramname">xi</td><td>Robot pose in the global frame [x, y, phi] [m, m, rad] </td></tr>
+    <tr><td class="paramname">v</td><td>Translational velocity of the robot [m/s] </td></tr>
+    <tr><td class="paramname">omega</td><td>Rotational velocity of the robot [rad/s] </td></tr>
   </table>
   </dd>
 </dl>

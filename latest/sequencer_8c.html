@@ -137,10 +137,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sequencer_8c.h
 <code>#include &lt;freertos/semphr.h&gt;</code><br />
 <code>#include &lt;<a class="el" href="safety__system_8h_source.html">safety_system.h</a>&gt;</code><br />
 <code>#include &lt;esp_log.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="control__system_8h_source.html">control_system.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for sequencer.c:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="sequencer_8c__incl.svg" width="100%" height="442"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="sequencer_8c__incl.svg" width="100%" height="512"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
@@ -419,7 +420,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>The main task function for the sequencer. </p>
-<p>This function runs in a FreeRTOS task and processes the sequencer steps in the queue. It handles the execution of MOVE_TO_POSE and WAIT steps based on their types.</p>
+<p>This function runs in a FreeRTOS task and processes the sequencer steps in the queue. It handles the execution of MOVE_TO and WAIT steps based on their types.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">arg</td><td>Pointer to any arguments passed to the task (not used). </td></tr>

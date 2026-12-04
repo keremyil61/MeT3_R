@@ -1,0 +1,11 @@
+<map id="lib/control_system/include/pi_controller.h" name="lib/control_system/include/pi_controller.h">
+<area shape="rect" id="Node000001" title="PI velocity controller header file." alt="" coords="210,5,378,50"/>
+<area shape="rect" id="Node000002" href="$control__system_8h.html" title="Control system header file." alt="" coords="200,98,388,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="296,63,297,99,292,97,293,68"/>
+<area shape="rect" id="Node000003" href="$control__system_8c.html" title="Control system implementation." alt="" coords="5,191,165,235"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="233,149,136,193,134,188,228,150"/>
+<area shape="rect" id="Node000004" href="$sequencer_8c.html" title="Implementation of the sequencer interface." alt="" coords="188,199,400,227"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="296,156,297,200,292,197,292,160"/>
+<area shape="rect" id="Node000005" href="$main_8c.html" title="Main application entry point." alt="" coords="425,199,513,227"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="350,148,446,199,441,199,349,153"/>
+</map>

@@ -135,40 +135,75 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structtelemetr
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
 <tr class="memitem:ac11fbbc392e46ee3424922a9f2c95da3" id="r_ac11fbbc392e46ee3424922a9f2c95da3"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ac11fbbc392e46ee3424922a9f2c95da3">timestamp_us</a></td></tr>
-<tr class="memitem:a37a1deb84c06e3f22658f1cfe901dc03" id="r_a37a1deb84c06e3f22658f1cfe901dc03"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a37a1deb84c06e3f22658f1cfe901dc03">enc_A_pos</a></td></tr>
-<tr class="memitem:ad1e80aa839c717b7a312e89f46d88163" id="r_ad1e80aa839c717b7a312e89f46d88163"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ad1e80aa839c717b7a312e89f46d88163">enc_B_pos</a></td></tr>
+<tr class="memitem:a50ac55ab5563237a8368dfedca84e47e" id="r_a50ac55ab5563237a8368dfedca84e47e"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a50ac55ab5563237a8368dfedca84e47e">q_L</a></td></tr>
+<tr class="memitem:a46b826191c1d1542cb2ad5134b63034e" id="r_a46b826191c1d1542cb2ad5134b63034e"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a46b826191c1d1542cb2ad5134b63034e">q_R</a></td></tr>
+<tr class="memitem:ad0da36b2558901e21e7a30f6c227a45e" id="r_ad0da36b2558901e21e7a30f6c227a45e"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ad0da36b2558901e21e7a30f6c227a45e">x</a></td></tr>
+<tr class="memitem:aa4f0d3eebc3c443f9be81bf48561a217" id="r_aa4f0d3eebc3c443f9be81bf48561a217"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#aa4f0d3eebc3c443f9be81bf48561a217">y</a></td></tr>
+<tr class="memitem:ab30c622a174639ec92b375db9b2ee56d" id="r_ab30c622a174639ec92b375db9b2ee56d"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ab30c622a174639ec92b375db9b2ee56d">phi</a></td></tr>
+<tr class="memitem:a48d9522e58fa05906c6dba23e5745a72" id="r_a48d9522e58fa05906c6dba23e5745a72"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a48d9522e58fa05906c6dba23e5745a72">v</a></td></tr>
+<tr class="memitem:a522b09df8bc2c65c894606d6022a288f" id="r_a522b09df8bc2c65c894606d6022a288f"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a522b09df8bc2c65c894606d6022a288f">omega</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Telemetry Control Sample Structure. </p>
 <p>This structure represents a single telemetry control sample sent over the wire. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
-<a id="a37a1deb84c06e3f22658f1cfe901dc03" name="a37a1deb84c06e3f22658f1cfe901dc03"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a37a1deb84c06e3f22658f1cfe901dc03">&#9670;&#160;</a></span>enc_A_pos</h2>
+<a id="a522b09df8bc2c65c894606d6022a288f" name="a522b09df8bc2c65c894606d6022a288f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a522b09df8bc2c65c894606d6022a288f">&#9670;&#160;</a></span>omega</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">float enc_A_pos</td>
+          <td class="memname">float omega</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Encoder A position (rad) </p>
+<p>Rotational velocity of the robot [rad/s] </p>
 
 </div>
 </div>
-<a id="ad1e80aa839c717b7a312e89f46d88163" name="ad1e80aa839c717b7a312e89f46d88163"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad1e80aa839c717b7a312e89f46d88163">&#9670;&#160;</a></span>enc_B_pos</h2>
+<a id="ab30c622a174639ec92b375db9b2ee56d" name="ab30c622a174639ec92b375db9b2ee56d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab30c622a174639ec92b375db9b2ee56d">&#9670;&#160;</a></span>phi</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">float enc_B_pos</td>
+          <td class="memname">float phi</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Encoder B position (rad) </p>
+<p>Robot orientation in the global frame [rad] </p>
+
+</div>
+</div>
+<a id="a50ac55ab5563237a8368dfedca84e47e" name="a50ac55ab5563237a8368dfedca84e47e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50ac55ab5563237a8368dfedca84e47e">&#9670;&#160;</a></span>q_L</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float q_L</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Position of the left wheel [m] </p>
+
+</div>
+</div>
+<a id="a46b826191c1d1542cb2ad5134b63034e" name="a46b826191c1d1542cb2ad5134b63034e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46b826191c1d1542cb2ad5134b63034e">&#9670;&#160;</a></span>q_R</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float q_R</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Position of the right wheel [m] </p>
 
 </div>
 </div>
@@ -184,6 +219,51 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>System time in microseconds at sampling point </p>
+
+</div>
+</div>
+<a id="a48d9522e58fa05906c6dba23e5745a72" name="a48d9522e58fa05906c6dba23e5745a72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48d9522e58fa05906c6dba23e5745a72">&#9670;&#160;</a></span>v</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float v</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Translational velocity of the robot [m/s] </p>
+
+</div>
+</div>
+<a id="ad0da36b2558901e21e7a30f6c227a45e" name="ad0da36b2558901e21e7a30f6c227a45e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0da36b2558901e21e7a30f6c227a45e">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Robot x position in the global frame [m] </p>
+
+</div>
+</div>
+<a id="aa4f0d3eebc3c443f9be81bf48561a217" name="aa4f0d3eebc3c443f9be81bf48561a217"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4f0d3eebc3c443f9be81bf48561a217">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float y</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Robot y position in the global frame [m] </p>
 
 </div>
 </div>

@@ -1,8 +1,13 @@
 var searchData=
 [
-  ['udp_20telemetry_0',['UDP telemetry',['../index.html#autotoc_md12',1,'']]],
-  ['udp_20telemetry_20command_20interface_1',['Host side ESP32 UDP telemetry/command interface',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md0',1,'']]],
-  ['udp_5fcore_20py_2',['Shared core (&lt;span class=&quot;tt&quot;&gt;core/udp_core.py&lt;/span&gt;)',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md1',1,'']]],
-  ['usage_3',['Python Usage',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md3',1,'']]],
-  ['usage_4',['Command-line usage',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md4',1,'']]]
+  ['tcp_20control_0',['TCP Control',['../dir_096b0de097b3e98f91191e9d894d4363.html#autotoc_md32',1,'']]],
+  ['telemetry_1',['UDP telemetry',['../index.html#autotoc_md14',1,'']]],
+  ['telemetry_20command_20interface_2',['Host side ESP32 UDP telemetry/command interface',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md0',1,'']]],
+  ['telemetry_20values_3',['A. Changing what&apos;s in a control sample (periodic telemetry values)',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md8',1,'']]],
+  ['templates_4',['Templates',['../dir_096b0de097b3e98f91191e9d894d4363.html#autotoc_md24',1,'']]],
+  ['the_20cartesian_20space_5',['Position Control in the Cartesian Space',['../dir_096b0de097b3e98f91191e9d894d4363.html#autotoc_md31',1,'']]],
+  ['the_20encoder_20data_20and_20setting_20the_20motor_20voltage_6',['Reading the encoder data and setting the motor voltage',['../dir_096b0de097b3e98f91191e9d894d4363.html#autotoc_md25',1,'']]],
+  ['the_20motor_20voltage_7',['Reading the encoder data and setting the motor voltage',['../dir_096b0de097b3e98f91191e9d894d4363.html#autotoc_md25',1,'']]],
+  ['the_20protocol_8',['Adapting the protocol',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md7',1,'']]],
+  ['type_9',['B. Adding a new sequencer step type',['../dir_7fb88deff7a1179c2129339c39b4c556.html#autotoc_md9',1,'']]]
 ];

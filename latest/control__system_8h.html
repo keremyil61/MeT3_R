@@ -137,15 +137,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('control__syste
 <code>#include &quot;<a class="el" href="motor__driver_8h_source.html">motor_driver.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="lib_2control__system_2include_2motor__model_8h_source.html">motor_model.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="lib_2control__system_2include_2pd__controller_8h_source.html">pd_controller.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="lib_2control__system_2include_2pi__controller_8h_source.html">pi_controller.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="lib_2control__system_2include_2kinematics_8h_source.html">kinematics.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="lib_2control__system_2include_2position__controller__diff__drive_8h_source.html">position_controller_diff_drive.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="tcp__kinematics_8h_source.html">tcp_kinematics.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="position__controller__tcp_8h_source.html">position_controller_tcp.h</a>&quot;</code><br />
+<code>#include &lt;stdbool.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for control_system.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="control__system_8h__incl.svg" width="610" height="207"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="control__system_8h__incl.svg" width="100%" height="468"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="control__system_8h__dep__incl.svg" width="283" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="control__system_8h__dep__incl.svg" width="519" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="control__system_8h_source.html">Go to the source code of this file.</a></p>
@@ -155,12 +161,33 @@ Data Structures</h2></td></tr>
 <tr class="memitem:control_5Fsystem_5Fconfig_5Ft" id="r_control_5Fsystem_5Fconfig_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcontrol__system__config__t.html">control_system_config_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Control system configuration structure.  <a href="structcontrol__system__config__t.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a64e6c8c9bc50a2044a08a02180adf44a" id="r_a64e6c8c9bc50a2044a08a02180adf44a"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44a">control_system_mode_t</a> { <br />
+&#160;&#160;<a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aa6468e765c9330576dec0413fe220c64a">CONTROL_SYSTEM_MODE_P02_FOLLOW</a> = 2
+, <a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aa2f1c6bfabe28e3886a061afb447aa21a">CONTROL_SYSTEM_MODE_P03_STEER_BY_WIRE</a> = 31
+, <a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aa2a50f0a7e93572209cb29c57ab81c4f1">CONTROL_SYSTEM_MODE_P03_VELOCITY</a> = 32
+, <a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aae626e1ce46a056f16affa58a8ceb3a7b">CONTROL_SYSTEM_MODE_P04_ODOMETRY</a> = 41
+, <br />
+&#160;&#160;<a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aa106beddbae7684b20ae476c22d34ebe7">CONTROL_SYSTEM_MODE_P04_INV_KIN</a> = 42
+, <a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aa4bda47123b5118364b3bf9014d8fe6eb">CONTROL_SYSTEM_MODE_P05_POSITION</a> = 50
+, <a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44aa1eff7bcb023edbd6613f9f9ce4559687">CONTROL_SYSTEM_MODE_P06_TCP</a> = 60
+<br />
+ }</td></tr>
+<tr class="memdesc:a64e6c8c9bc50a2044a08a02180adf44a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operating mode of the control system (which exercise runs in the control loop).  <a href="#a64e6c8c9bc50a2044a08a02180adf44a">More...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a837c209765b57d85c4e74e67bc44a5cc" id="r_a837c209765b57d85c4e74e67bc44a5cc"><td class="memItemLeft">esp_err_t&#160;</td><td class="memItemRight"><a class="el" href="#a837c209765b57d85c4e74e67bc44a5cc">control_system_init</a> (const <a class="el" href="structcontrol__system__config__t.html">control_system_config_t</a> *config)</td></tr>
 <tr class="memdesc:a837c209765b57d85c4e74e67bc44a5cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the control system.  <br /></td></tr>
 <tr class="memitem:aa9017692b430fefd8da744d11fc1eeab" id="r_aa9017692b430fefd8da744d11fc1eeab"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa9017692b430fefd8da744d11fc1eeab">control_system_task</a> (void *arg)</td></tr>
 <tr class="memdesc:aa9017692b430fefd8da744d11fc1eeab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Control system task.  <br /></td></tr>
+<tr class="memitem:a39ccd51bc4ed71283ef386c045e11933" id="r_a39ccd51bc4ed71283ef386c045e11933"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a39ccd51bc4ed71283ef386c045e11933">control_system_set_target</a> (const float xi_d[3])</td></tr>
+<tr class="memdesc:a39ccd51bc4ed71283ef386c045e11933"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hands a target pose over to the position controller of the active mode (called by the sequencer). P05: robot pose [x, y, phi]; P06: TCP position [x, y], phi is ignored.  <br /></td></tr>
+<tr class="memitem:afb8600d1138fbf9d447a4617769d9d0e" id="r_afb8600d1138fbf9d447a4617769d9d0e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afb8600d1138fbf9d447a4617769d9d0e">control_system_is_target_reached</a> (void)</td></tr>
+<tr class="memdesc:afb8600d1138fbf9d447a4617769d9d0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the position controller of the active mode has reached its target.  <br /></td></tr>
+<tr class="memitem:a5a2d5127d40d08e553423ed4cb31f3b9" id="r_a5a2d5127d40d08e553423ed4cb31f3b9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5a2d5127d40d08e553423ed4cb31f3b9">control_system_abort_target</a> (void)</td></tr>
+<tr class="memdesc:a5a2d5127d40d08e553423ed4cb31f3b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aborts the motion of the position controller of the active mode.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Control system header file. </p>
@@ -179,9 +206,61 @@ Functions</h2></td></tr>
 <div class="line"><span class="comment">// Start the control system task</span></div>
 <div class="line">xTaskCreate(<a class="code hl_function" href="#aa9017692b430fefd8da744d11fc1eeab">control_system_task</a>, <span class="stringliteral">&quot;control_system_task&quot;</span>, 4096, NULL, 5, NULL);</div>
 <div class="ttc" id="acontrol__system_8h_html_a837c209765b57d85c4e74e67bc44a5cc"><div class="ttname"><a href="#a837c209765b57d85c4e74e67bc44a5cc">control_system_init</a></div><div class="ttdeci">esp_err_t control_system_init(const control_system_config_t *config)</div><div class="ttdoc">Initializes the control system.</div><div class="ttdef"><b>Definition</b> control_system.c:26</div></div>
-<div class="ttc" id="acontrol__system_8h_html_aa9017692b430fefd8da744d11fc1eeab"><div class="ttname"><a href="#aa9017692b430fefd8da744d11fc1eeab">control_system_task</a></div><div class="ttdeci">void control_system_task(void *arg)</div><div class="ttdoc">Control system task.</div><div class="ttdef"><b>Definition</b> control_system.c:65</div></div>
-<div class="ttc" id="astructcontrol__system__config__t_html"><div class="ttname"><a href="structcontrol__system__config__t.html">control_system_config_t</a></div><div class="ttdoc">Control system configuration structure.</div><div class="ttdef"><b>Definition</b> control_system.h:38</div></div>
-</div><!-- fragment --> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<div class="ttc" id="acontrol__system_8h_html_aa9017692b430fefd8da744d11fc1eeab"><div class="ttname"><a href="#aa9017692b430fefd8da744d11fc1eeab">control_system_task</a></div><div class="ttdeci">void control_system_task(void *arg)</div><div class="ttdoc">Control system task.</div><div class="ttdef"><b>Definition</b> control_system.c:70</div></div>
+<div class="ttc" id="astructcontrol__system__config__t_html"><div class="ttname"><a href="structcontrol__system__config__t.html">control_system_config_t</a></div><div class="ttdoc">Control system configuration structure.</div><div class="ttdef"><b>Definition</b> control_system.h:58</div></div>
+</div><!-- fragment --> </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="a64e6c8c9bc50a2044a08a02180adf44a" name="a64e6c8c9bc50a2044a08a02180adf44a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64e6c8c9bc50a2044a08a02180adf44a">&#9670;&#160;</a></span>control_system_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a64e6c8c9bc50a2044a08a02180adf44a">control_system_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Operating mode of the control system (which exercise runs in the control loop). </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a64e6c8c9bc50a2044a08a02180adf44aa6468e765c9330576dec0413fe220c64a" name="a64e6c8c9bc50a2044a08a02180adf44aa6468e765c9330576dec0413fe220c64a"></a>CONTROL_SYSTEM_MODE_P02_FOLLOW&#160;</td><td class="fielddoc"><p>P02: right wheel follows the left wheel (PD position control) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a64e6c8c9bc50a2044a08a02180adf44aa2f1c6bfabe28e3886a061afb447aa21a" name="a64e6c8c9bc50a2044a08a02180adf44aa2f1c6bfabe28e3886a061afb447aa21a"></a>CONTROL_SYSTEM_MODE_P03_STEER_BY_WIRE&#160;</td><td class="fielddoc"><p>P03.1: both wheels follow each other (steer-by-wire) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a64e6c8c9bc50a2044a08a02180adf44aa2a50f0a7e93572209cb29c57ab81c4f1" name="a64e6c8c9bc50a2044a08a02180adf44aa2a50f0a7e93572209cb29c57ab81c4f1"></a>CONTROL_SYSTEM_MODE_P03_VELOCITY&#160;</td><td class="fielddoc"><p>P03.2: left wheel position = right wheel velocity setpoint (PI) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a64e6c8c9bc50a2044a08a02180adf44aae626e1ce46a056f16affa58a8ceb3a7b" name="a64e6c8c9bc50a2044a08a02180adf44aae626e1ce46a056f16affa58a8ceb3a7b"></a>CONTROL_SYSTEM_MODE_P04_ODOMETRY&#160;</td><td class="fielddoc"><p>P04.1: forward kinematics and odometry, no motor voltage </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a64e6c8c9bc50a2044a08a02180adf44aa106beddbae7684b20ae476c22d34ebe7" name="a64e6c8c9bc50a2044a08a02180adf44aa106beddbae7684b20ae476c22d34ebe7"></a>CONTROL_SYSTEM_MODE_P04_INV_KIN&#160;</td><td class="fielddoc"><p>P04.2: inverse kinematics with a constant test velocity </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a64e6c8c9bc50a2044a08a02180adf44aa4bda47123b5118364b3bf9014d8fe6eb" name="a64e6c8c9bc50a2044a08a02180adf44aa4bda47123b5118364b3bf9014d8fe6eb"></a>CONTROL_SYSTEM_MODE_P05_POSITION&#160;</td><td class="fielddoc"><p>P05: position control in the cartesian space (target via sequencer MOVE_TO) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a64e6c8c9bc50a2044a08a02180adf44aa1eff7bcb023edbd6613f9f9ce4559687" name="a64e6c8c9bc50a2044a08a02180adf44aa1eff7bcb023edbd6613f9f9ce4559687"></a>CONTROL_SYSTEM_MODE_P06_TCP&#160;</td><td class="fielddoc"><p>P06: TCP position control (target via sequencer MOVE_TO, phi ignored) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a5a2d5127d40d08e553423ed4cb31f3b9" name="a5a2d5127d40d08e553423ed4cb31f3b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a2d5127d40d08e553423ed4cb31f3b9">&#9670;&#160;</a></span>control_system_abort_target()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void control_system_abort_target </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aborts the motion of the position controller of the active mode. </p>
+
+</div>
+</div>
 <a id="a837c209765b57d85c4e74e67bc44a5cc" name="a837c209765b57d85c4e74e67bc44a5cc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a837c209765b57d85c4e74e67bc44a5cc">&#9670;&#160;</a></span>control_system_init()</h2>
 
@@ -206,6 +285,51 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, or an error code on failure. </dd></dl>
+
+</div>
+</div>
+<a id="afb8600d1138fbf9d447a4617769d9d0e" name="afb8600d1138fbf9d447a4617769d9d0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb8600d1138fbf9d447a4617769d9d0e">&#9670;&#160;</a></span>control_system_is_target_reached()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool control_system_is_target_reached </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Checks if the position controller of the active mode has reached its target. </p>
+<dl class="section return"><dt>Returns</dt><dd>true if the target is reached (always true in modes without position control). </dd></dl>
+
+</div>
+</div>
+<a id="a39ccd51bc4ed71283ef386c045e11933" name="a39ccd51bc4ed71283ef386c045e11933"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39ccd51bc4ed71283ef386c045e11933">&#9670;&#160;</a></span>control_system_set_target()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void control_system_set_target </td>
+          <td>(</td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>xi_d</em></span>[3]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Hands a target pose over to the position controller of the active mode (called by the sequencer). P05: robot pose [x, y, phi]; P06: TCP position [x, y], phi is ignored. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">xi_d</td><td>Target in the global frame [x, y, phi] [m, m, rad]. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

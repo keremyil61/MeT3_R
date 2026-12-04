@@ -1,22 +1,41 @@
 <map id="lib/control_system/include/control_system.h" name="lib/control_system/include/control_system.h">
-<area shape="rect" id="Node000001" title="Control system header file." alt="" coords="216,5,405,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="200,174,280,201"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,40,156,50,97,63,48,79,30,89,18,100,9,119,13,134,28,148,53,158,118,173,187,183,182,184,117,179,51,163,25,152,8,137,3,118,14,96,27,85,46,74,96,58,155,45,218,37"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="418,174,488,201"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="405,37,463,46,520,59,567,75,585,85,598,96,605,111,604,125,596,138,582,148,545,166,504,178,503,173,543,161,579,144,592,134,599,123,600,112,594,100,582,89,565,80,519,64,462,51,405,42"/>
-<area shape="rect" id="Node000004" href="$encoder__driver_8h.html" title="Header file for the encoder driver module." alt="" coords="28,98,158,126"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="251,53,143,95,141,90,255,49"/>
-<area shape="rect" id="Node000005" href="$motor__driver_8h.html" title="Header file for the motor driver module. This module provides functions to initialize and control the..." alt="" coords="182,98,298,126"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="294,49,263,88,259,84,290,52"/>
-<area shape="rect" id="Node000006" href="$lib_2control__system_2include_2motor__model_8h.html" title="Motor model header file." alt="" coords="322,98,443,126"/>
-<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="330,48,363,86,358,86,329,53"/>
-<area shape="rect" id="Node000007" href="$lib_2control__system_2include_2pd__controller_8h.html" title="PD position controller header file." alt="" coords="466,98,584,126"/>
-<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="368,48,479,92,474,92,367,53"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="120,124,203,165,198,168,119,129"/>
-<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="242,124,242,159,238,157,238,128"/>
-<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="278,124,406,169,400,169,277,129"/>
-<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="360,126,279,169,278,164,354,127"/>
-<area shape="poly" id="edge10_Node000006_Node000003" title=" " alt="" coords="396,124,433,163,428,162,394,129"/>
-<area shape="poly" id="edge12_Node000007_Node000002" title=" " alt="" coords="477,126,295,175,294,169,471,126"/>
-<area shape="poly" id="edge13_Node000007_Node000003" title=" " alt="" coords="515,125,478,165,475,160,510,127"/>
+<area shape="rect" id="Node000001" title="Control system header file." alt="" coords="696,5,884,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="632,191,713,218"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="712,50,678,72,652,99,646,118,646,138,659,179,655,176,641,139,641,117,648,97,675,68,707,52"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="964,191,1034,218"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="885,31,1025,39,1180,52,1312,71,1358,83,1382,96,1391,108,1393,120,1390,132,1383,144,1360,162,1325,175,1235,193,1135,202,1050,206,1050,200,1135,197,1234,188,1324,170,1357,157,1379,141,1386,130,1388,120,1386,110,1379,100,1356,88,1311,76,1180,58,1024,44,885,36"/>
+<area shape="rect" id="Node000004" href="$encoder__driver_8h.html" title="Header file for the encoder driver module." alt="" coords="5,106,135,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="693,35,446,58,296,76,147,101,128,105,126,100,145,95,295,71,446,53,698,33"/>
+<area shape="rect" id="Node000005" href="$motor__driver_8h.html" title="Header file for the motor driver module. This module provides functions to initialize and control the..." alt="" coords="941,106,1058,134"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="841,48,958,100,952,100,840,53"/>
+<area shape="rect" id="Node000006" href="$lib_2control__system_2include_2motor__model_8h.html" title="Motor model header file." alt="" coords="1082,106,1202,134"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="882,48,1071,95,1086,102,1081,102,1069,101,881,53"/>
+<area shape="rect" id="Node000007" href="$lib_2control__system_2include_2pd__controller_8h.html" title="PD position controller header file." alt="" coords="662,106,779,134"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="776,49,741,96,739,92,771,52"/>
+<area shape="rect" id="Node000008" href="$lib_2control__system_2include_2pi__controller_8h.html" title="PI velocity controller header file." alt="" coords="804,106,917,134"/>
+<area shape="poly" id="edge14_Node000001_Node000008" title=" " alt="" coords="808,48,844,95,838,93,806,53"/>
+<area shape="rect" id="Node000009" href="$lib_2control__system_2include_2kinematics_8h.html" title="Kinematics header file for the robot system." alt="" coords="159,106,264,134"/>
+<area shape="poly" id="edge17_Node000001_Node000009" title=" " alt="" coords="693,37,502,61,389,79,277,101,264,104,262,99,276,95,388,73,501,56,698,36"/>
+<area shape="rect" id="Node000010" href="$lib_2control__system_2include_2position__controller__diff__drive_8h.html" title="Cartesian position controller for differential drive robots header file." alt="" coords="288,98,430,143"/>
+<area shape="poly" id="edge19_Node000001_Node000010" title=" " alt="" coords="693,47,446,100,445,95,698,46"/>
+<area shape="rect" id="Node000011" href="$tcp__kinematics_8h.html" title="Kinematics of the end effector (TCP) of a differential drive robot (P06)." alt="" coords="454,106,587,134"/>
+<area shape="poly" id="edge21_Node000001_Node000011" title=" " alt="" coords="728,50,575,104,573,99,723,51"/>
+<area shape="rect" id="Node000012" href="$position__controller__tcp_8h.html" title="Position controller for the end effector (TCP) of a differential drive robot (P06)." alt="" coords="1227,98,1369,143"/>
+<area shape="poly" id="edge23_Node000001_Node000012" title=" " alt="" coords="885,39,1035,63,1215,98,1209,98,1034,68,885,45"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="1336,191,1417,218"/>
+<area shape="poly" id="edge26_Node000001_Node000013" title=" " alt="" coords="885,30,1030,38,1194,51,1333,70,1380,82,1407,96,1416,116,1415,138,1408,160,1396,180,1394,176,1403,157,1410,137,1411,117,1403,100,1378,87,1332,75,1193,57,1030,44,885,35"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="113,132,147,140,278,162,409,178,620,199,614,200,409,184,277,167,145,145,113,137"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="959,134,929,145,729,194,728,188,928,140,954,135"/>
+<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="1001,133,1001,177,997,173,997,137"/>
+<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="1103,134,1071,145,883,179,728,200,728,194,882,174,1069,140,1098,135"/>
+<area shape="poly" id="edge10_Node000006_Node000003" title=" " alt="" coords="1122,134,1036,185,1035,180,1116,135"/>
+<area shape="poly" id="edge12_Node000007_Node000002" title=" " alt="" coords="715,133,689,180,686,175,711,136"/>
+<area shape="poly" id="edge13_Node000007_Node000003" title=" " alt="" coords="765,132,792,140,952,189,946,188,791,145,764,137"/>
+<area shape="poly" id="edge15_Node000008_Node000002" title=" " alt="" coords="833,134,717,187,716,182,828,135"/>
+<area shape="poly" id="edge16_Node000008_Node000003" title=" " alt="" coords="884,132,967,183,961,182,882,137"/>
+<area shape="poly" id="edge18_Node000009_Node000002" title=" " alt="" coords="249,132,277,140,370,159,464,175,620,197,615,198,463,180,369,165,276,145,249,137"/>
+<area shape="poly" id="edge20_Node000010_Node000002" title=" " alt="" coords="431,138,620,189,615,189,430,143"/>
+<area shape="poly" id="edge22_Node000011_Node000002" title=" " alt="" coords="546,132,638,183,632,183,544,137"/>
+<area shape="poly" id="edge24_Node000012_Node000002" title=" " alt="" coords="1229,140,1214,145,1078,167,942,183,728,202,728,197,942,178,1077,161,1214,140,1224,141"/>
+<area shape="poly" id="edge25_Node000012_Node000013" title=" " alt="" coords="1320,141,1356,180,1351,178,1318,146"/>
 </map>

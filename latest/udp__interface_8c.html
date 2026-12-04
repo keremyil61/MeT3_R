@@ -165,6 +165,8 @@ Data Structures</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Safety Command Structure.  <a href="structcmd__safety__t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:cmd_5Fwait_5Ft" id="r_cmd_5Fwait_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcmd__wait__t.html">cmd_wait_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wait Command Structure.  <a href="structcmd__wait__t.html#details">More...</a><br /></td></tr>
+<tr class="memitem:cmd_5Fmove_5Fto_5Ft" id="r_cmd_5Fmove_5Fto_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcmd__move__to__t.html">cmd_move_to_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move-To Command Structure.  <a href="structcmd__move__to__t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:cmd_5Fremove_5Fsequencer_5Fstep_5Ft" id="r_cmd_5Fremove_5Fsequencer_5Fstep_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structcmd__remove__sequencer__step__t.html">cmd_remove_sequencer_step_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove Sequencer Step Command Structure.  <a href="structcmd__remove__sequencer__step__t.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
@@ -178,6 +180,7 @@ Macros</h2></td></tr>
 <tr class="memitem:ad38df96a9e3721133adfc43d60abf043" id="r_ad38df96a9e3721133adfc43d60abf043"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad38df96a9e3721133adfc43d60abf043">MSG_TYPE_CMD_SAFETY</a>&#160;&#160;&#160;0x02</td></tr>
 <tr class="memitem:a6dd80d86977bd9aa3d2abbd352e7090d" id="r_a6dd80d86977bd9aa3d2abbd352e7090d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6dd80d86977bd9aa3d2abbd352e7090d">MSG_TYPE_CMD_REMOVE_STEP</a>&#160;&#160;&#160;0x03</td></tr>
 <tr class="memitem:ad776ec0871712a4bee32c53cb4544d4b" id="r_ad776ec0871712a4bee32c53cb4544d4b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad776ec0871712a4bee32c53cb4544d4b">MSG_TYPE_CMD_WAIT</a>&#160;&#160;&#160;0x04</td></tr>
+<tr class="memitem:a6ee30cdf84a3ed79d1a6ee82bbb2faaf" id="r_a6ee30cdf84a3ed79d1a6ee82bbb2faaf"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6ee30cdf84a3ed79d1a6ee82bbb2faaf">MSG_TYPE_CMD_MOVE_TO</a>&#160;&#160;&#160;0x05</td></tr>
 <tr class="memitem:ac127c599c533ae995788c86513dc5ef5" id="r_ac127c599c533ae995788c86513dc5ef5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac127c599c533ae995788c86513dc5ef5">MSG_TYPE_GOODBYE</a>&#160;&#160;&#160;0xFF</td></tr>
 <tr class="memitem:af1683b8eaacf1c0d74968fe6e96fbe22" id="r_af1683b8eaacf1c0d74968fe6e96fbe22"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af1683b8eaacf1c0d74968fe6e96fbe22">UDP_INTERFACE_INITIALIZED_BIT</a>&#160;&#160;&#160;BIT0</td></tr>
 <tr class="memitem:ad552e7688532cbbecd3967538ced06ac" id="r_ad552e7688532cbbecd3967538ced06ac"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad552e7688532cbbecd3967538ced06ac">WIFI_CONNECTED_BIT</a>&#160;&#160;&#160;BIT1</td></tr>
@@ -190,8 +193,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:aca61b2e39e2a62cb1cd37adf75a21369"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the UDP interface.  <br /></td></tr>
 <tr class="memitem:acb00a69ed1834fef3b06e3f2b5918780" id="r_acb00a69ed1834fef3b06e3f2b5918780"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acb00a69ed1834fef3b06e3f2b5918780">udp_interface_add_safety_sample</a> (<a class="el" href="safety__system_8h.html#a36ec13c049e81bc20e2010b1ce3f72c3">safety_level_t</a> safety_level)</td></tr>
 <tr class="memdesc:acb00a69ed1834fef3b06e3f2b5918780"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a telemetry safety sample to the queue.  <br /></td></tr>
-<tr class="memitem:ab42a36a8d3315123feffe418b13a7f91" id="r_ab42a36a8d3315123feffe418b13a7f91"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab42a36a8d3315123feffe418b13a7f91">udp_interface_add_control_sample</a> (float enc_A_pos, float enc_B_pos)</td></tr>
-<tr class="memdesc:ab42a36a8d3315123feffe418b13a7f91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a telemetry control sample to the queue.  <br /></td></tr>
+<tr class="memitem:aef2a45ee84692d43e928248d2bf37a4b" id="r_aef2a45ee84692d43e928248d2bf37a4b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aef2a45ee84692d43e928248d2bf37a4b">udp_interface_add_control_sample</a> (const float q[2], const float xi[3], float v, float omega)</td></tr>
+<tr class="memdesc:aef2a45ee84692d43e928248d2bf37a4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a telemetry control sample to the queue.  <br /></td></tr>
 <tr class="memitem:a4234765e556d8c46709e0c26e38d2da4" id="r_a4234765e556d8c46709e0c26e38d2da4"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a4234765e556d8c46709e0c26e38d2da4">handle_command</a> (const uint8_t *buf, int len, struct sockaddr_in *peer_addr, struct sockaddr_in *from_addr, bool *peer_known)</td></tr>
 <tr class="memdesc:a4234765e556d8c46709e0c26e38d2da4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle incoming command messages.  <br /></td></tr>
 <tr class="memitem:a5541540166f979fd40d84a4226135646" id="r_a5541540166f979fd40d84a4226135646"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5541540166f979fd40d84a4226135646">udp_interface_task</a> (void *arg)</td></tr>
@@ -213,6 +216,21 @@ Variables</h2></td></tr>
 <dl class="section date"><dt>Date</dt><dd>01.09.2026 </dd></dl>
 <dl class="section version"><dt>Version</dt><dd>1.0 </dd></dl>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="a6ee30cdf84a3ed79d1a6ee82bbb2faaf" name="a6ee30cdf84a3ed79d1a6ee82bbb2faaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ee30cdf84a3ed79d1a6ee82bbb2faaf">&#9670;&#160;</a></span>MSG_TYPE_CMD_MOVE_TO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MSG_TYPE_CMD_MOVE_TO&#160;&#160;&#160;0x05</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Host -&gt; ESP32: move to target pose </p>
+
+</div>
+</div>
 <a id="a6dd80d86977bd9aa3d2abbd352e7090d" name="a6dd80d86977bd9aa3d2abbd352e7090d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6dd80d86977bd9aa3d2abbd352e7090d">&#9670;&#160;</a></span>MSG_TYPE_CMD_REMOVE_STEP</h2>
 
@@ -426,6 +444,9 @@ Variables</h2></td></tr>
 <li>MSG_TYPE_HELLO: Registers/updates the telemetry recipient peer address.</li>
 <li>MSG_TYPE_GOODBYE: Unregisters the current telemetry peer.</li>
 <li>MSG_TYPE_CMD_SAFETY: Registers a safety event.</li>
+<li>MSG_TYPE_CMD_WAIT: Adds a WAIT step to the sequencer queue.</li>
+<li>MSG_TYPE_CMD_MOVE_TO: Adds a MOVE_TO step to the sequencer queue.</li>
+<li>MSG_TYPE_CMD_REMOVE_STEP: Removes a step from the sequencer queue.</li>
 </ul>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -440,8 +461,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="ab42a36a8d3315123feffe418b13a7f91" name="ab42a36a8d3315123feffe418b13a7f91"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab42a36a8d3315123feffe418b13a7f91">&#9670;&#160;</a></span>udp_interface_add_control_sample()</h2>
+<a id="aef2a45ee84692d43e928248d2bf37a4b" name="aef2a45ee84692d43e928248d2bf37a4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef2a45ee84692d43e928248d2bf37a4b">&#9670;&#160;</a></span>udp_interface_add_control_sample()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -449,12 +470,22 @@ Variables</h2></td></tr>
         <tr>
           <td class="memname">void udp_interface_add_control_sample </td>
           <td>(</td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>enc_A_pos</em></span>, </td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>q</em></span>[2], </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>enc_B_pos</em></span>&#160;)</td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>xi</em></span>[3], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>v</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>omega</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -463,8 +494,10 @@ Variables</h2></td></tr>
 <p>This function is called by the control system to add a new telemetry control sample. The sample will be sent to the host over UDP in the next batch.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">enc_A_pos</td><td>Encoder A position (rad) </td></tr>
-    <tr><td class="paramname">enc_B_pos</td><td>Encoder B position (rad) </td></tr>
+    <tr><td class="paramname">q</td><td>Wheel positions [m], index 0: left, index 1: right </td></tr>
+    <tr><td class="paramname">xi</td><td>Robot pose in the global frame [x, y, phi] [m, m, rad] </td></tr>
+    <tr><td class="paramname">v</td><td>Translational velocity of the robot [m/s] </td></tr>
+    <tr><td class="paramname">omega</td><td>Rotational velocity of the robot [rad/s] </td></tr>
   </table>
   </dd>
 </dl>

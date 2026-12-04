@@ -131,7 +131,32 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <div class="textblock"><p><a class="anchor" id="md_README"></a></p>
 <p><a href="https://github.com/robotics-ost/met3_r_template/actions/workflows/pages/pages-build-deployment"><img src="https://github.com/robotics-ost/met3_r_template/actions/workflows/pages/pages-build-deployment/badge.svg" alt="Deploy Doxygen Docs" style="pointer-events: none;" class="inline"/></a>&emsp; <a href="https://github.com/robotics-ost/met3_r_template/actions/workflows/create_release_on_tag.yml"><img src="https://github.com/robotics-ost/met3_r_template/actions/workflows/create_release_on_tag.yml/badge.svg" alt="Create Release on Tag" style="pointer-events: none;" class="inline"/></a>&emsp; <a href="https://robotics-ost.github.io/met3_r_template/"><img src="https://img.shields.io/badge/Read_the-Docs-1d70b8?style=flat-square&amp;logo=readthedocs" alt="Docs HUB" class="inline"/></a></p>
 <p>This repo serves as a template for the MeT3_R practica. It contains the starter code to programm a mobile differential-drive robot educational platform built on the <b>Waveshare General Driver for Robots (ESP32-WROOM-32UE)</b> with <b>ESP-IDF</b> and <b>PlatformIO</b>.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+MeT3_R Praktika – Lösung Kerem Yilmaz</h1>
+<p>Alle sechs Praktika laufen in derselben Firmware. Welches Praktikum aktiv ist, wählt die Konstante <span class="tt"><a class="el" href="config_8h.html#abb5f39e481f34a236eda8c9dad1ce81d">CONTROL_MODE</a></span> in <span class="tt"><a class="el" href="config_8h.html">include/config.h</a></span> (danach neu flashen). Jeder Stand ist zusätzlich mit einem Git-Tag <span class="tt">P01</span> … <span class="tt">P06</span> markiert.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Praktikum  </th><th class="markdownTableHeadNone"><span class="tt"><a class="el" href="config_8h.html#abb5f39e481f34a236eda8c9dad1ce81d">CONTROL_MODE</a></span>  </th><th class="markdownTableHeadNone">Was läuft  </th><th class="markdownTableHeadNone">Wichtigste Dateien  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P01  </td><td class="markdownTableBodyNone">– (Tag <span class="tt">P01</span>)  </td><td class="markdownTableBodyNone">Encoder alle 100 ms senden, Testspannung sin/Dreieck  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="control__system_8c.html" title="Control system implementation.">lib/control_system/src/control_system.c</a></span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P02  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="config_8h.html#adf900800f7413a87c37f1602922b2e1f">CONTROL_MODE_P02_FOLLOW</a></span>  </td><td class="markdownTableBodyNone">Rechtes Rad folgt dem linken (PD-Positionsregler)  </td><td class="markdownTableBodyNone"><span class="tt">motor_model.c</span>, <span class="tt">pd_controller.c</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P03.1  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="config_8h.html#affd277390870e3d6ef2190175b149906">CONTROL_MODE_P03_STEER_BY_WIRE</a></span>  </td><td class="markdownTableBodyNone">Beide Räder folgen sich gegenseitig  </td><td class="markdownTableBodyNone"><span class="tt">pd_controller.c</span> (dim = 2)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P03.2  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="config_8h.html#af753afb237c68088ec7d81fef521e2a8">CONTROL_MODE_P03_VELOCITY</a></span>  </td><td class="markdownTableBodyNone">Linkes Rad = Sollgeschwindigkeit rechts (PI-Regler)  </td><td class="markdownTableBodyNone"><span class="tt">pi_controller.c</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P04.1  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="config_8h.html#a7e2077e25560433d1f2a4d4f4af5c4f0">CONTROL_MODE_P04_ODOMETRY</a></span>  </td><td class="markdownTableBodyNone">Vorwärtskinematik und Odometrie, Roboter von Hand schieben  </td><td class="markdownTableBodyNone"><span class="tt">kinematics.c</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P04.2  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="config_8h.html#a2599e869c2bfda97419cfc45d88295ff">CONTROL_MODE_P04_INV_KIN</a></span>  </td><td class="markdownTableBodyNone">Rückwärtskinematik, Testgeschwindigkeit <span class="tt"><a class="el" href="config_8h.html#a68d53d075d264e9fcad826ed3599f2f6">P04_TEST_V</a></span> / <span class="tt"><a class="el" href="config_8h.html#a27c545e26254393f7ed6da856393e4a7">P04_TEST_OMEGA</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">kinematics.c</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P05  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="config_8h.html#a62e9630de90ea396f5c4e7e376fb3b06">CONTROL_MODE_P05_POSITION</a></span>  </td><td class="markdownTableBodyNone">Sollpose über „Move to“ im Web-GUI anfahren (Algorithmus 3.3, k1–k3)  </td><td class="markdownTableBodyNone"><span class="tt">position_controller_diff_drive.c</span>, <span class="tt"><a class="el" href="sequencer_8c.html" title="Implementation of the sequencer interface.">sequencer.c</a></span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">P06  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="config_8h.html#abcf04802567b6852d5b3dd6732be83d1">CONTROL_MODE_P06_TCP</a></span>  </td><td class="markdownTableBodyNone">TCP (10 cm vor der Radachse) auf Sollposition über „Move to“  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="tcp__kinematics_8c.html" title="Kinematics of the end effector (TCP) of a differential drive robot (P06).">tcp_kinematics.c</a></span>, <span class="tt"><a class="el" href="position__controller__tcp_8c.html" title="Position controller for the end effector (TCP) of a differential drive robot (P06).">position_controller_tcp.c</a></span>  </td></tr>
+</table>
+<p><b>Regelkette (ab P05):</b> Odometrie → Positionsregler → Rückwärtskinematik → PI-Geschwindigkeitsregler → Motor-Modell → Motorspannung.</p>
+<p><b>Parameter:</b> Motor Faulhaber 2619 S 006 SR, Getriebe 33:1, Rad Ø 80 mm, Radabstand 155 mm, Masse ca. 1 kg. Die Reglerparameter folgen aus dem Regeltakt (5 ms): ω0 = f / (4.6 · D), D = 0.7. Alle Werte stehen in <span class="tt"><a class="el" href="config_8h.html">include/config.h</a></span>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 Architecture Overview</h1>
 <p>The core system is designed in four layers (Safety System, Control System, Sequencer, Hardware Abstraction Layer). In addition, the network interface enables the user to interact with the robot via telemetry. Solid lines indicate write operations, while dashed lines stand for read only.</p>
 <div class="mermaidgraph">
@@ -186,7 +211,7 @@ flowchart TB
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>UDP Telemetry</b>  </td><td class="markdownTableBodyNone">Core 0  </td><td class="markdownTableBodyNone">Non RT (50 Hz)  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 UDP telemetry</h2>
 <p>The UDP telemetry library provides:</p>
 <ul>
@@ -195,38 +220,38 @@ UDP telemetry</h2>
 <li>Batched telemetry packets (20 samples/batch, ~50 Hz send rate) containing safety and control samples, as well as sequencer steps</li>
 <li>Incoming command handling (HELLO registration, GOODBYE unregistration, commands)</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Hardware Abstraction Layer (HAL)</h2>
 <p>The HAL controls the physical hardware:</p>
 <ul>
 <li><b>Motor Driver</b> — TB6612FNG via PWM; per-motor voltage control with direction, INA219 bus voltage monitoring</li>
 <li><b>Encoder Driver</b> — ESP-IDF PCNT quadrature encoding; 2 encoders with configurable transmission ratio</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 Safety System</h2>
 <p>The safety system provides a hierarchical state machine with event-driven transitions via FreeRTOS queues, task registration for coordinated shutdown, and automatic motor disable on emergency.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 Control System</h2>
 <p>The control system provides a main control task that allows to add a custom control logic.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
 Sequencer</h2>
 <p>The sequencer is implemented as a doubly linked list that can store a sequence of steps. Currently only a wait step is implemented as an example.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 Build &amp; Run</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
 Prerequisites</h2>
 <ul>
 <li><a href="https://platformio.org/">PlatformIO</a> installed in VS Code (or CLI)</li>
 <li>ESP-IDF components included with PlatformIO</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 Commands</h2>
 <p>Use the PlatformIO's <span class="tt">Build</span>, <span class="tt">Upload</span>, <span class="tt">Test</span> and <span class="tt">Serial Monitor</span> commands available in the command palette to build and run the application.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 Configuration</h1>
 <p>Some constants are used from different components of the system. In order to avoid constants from drifting apart, all the configurabel constants are gathered in <span class="tt"><a class="el" href="config_8h.html">include/config.h</a></span> and the <span class="tt">main_app()</span> method in <span class="tt">src\<a class="el" href="main_8c.html" title="Main application entry point.">main.c</a></span> is responsible to hand them over to the individual components during their initialisation. On the other hand, each component should accept a config struct during initialisation.</p>
 <p>Therefore, to change the configuration, edit <span class="tt"><a class="el" href="config_8h.html">include/config.h</a></span> accordingly and make sure that the <span class="tt">main_app()</span> methods correctly uses them to fill the config structs of the individual components.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
 WIFI Configuration</h2>
 <p>The wifi SSID and password are stored in the file <span class="tt">include/wifi_secrets.h</span>. This file is listed in the <span class="tt">.gitignore</span> file to prevent it from being accidentally leaked when changes are committed to GitHub. Therefore, it must be created manually after cloning the repository, containing the following:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#pragma once</span></div>

@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['data_20and_20setting_20the_20motor_20voltage_0',['Reading the encoder data and setting the motor voltage',['../dir_096b0de097b3e98f91191e9d894d4363.html#autotoc_md23',1,'']]],
-  ['dc_20motor_20model_1',['DC-Motor Model',['../dir_096b0de097b3e98f91191e9d894d4363.html#autotoc_md24',1,'']]],
+  ['data_20and_20setting_20the_20motor_20voltage_0',['Reading the encoder data and setting the motor voltage',['../dir_096b0de097b3e98f91191e9d894d4363.html#autotoc_md25',1,'']]],
+  ['dc_20motor_20model_1',['DC-Motor Model',['../dir_096b0de097b3e98f91191e9d894d4363.html#autotoc_md26',1,'']]],
   ['derivative_2',['derivative',['../common__math_8h.html#a238c4f433df1eb90c7f14d69083cfb17',1,'derivative(const float *current, float *previous, const float *dt, float *ret, uint8_t dim):&#160;common_math.c'],['../common__math_8c.html#a238c4f433df1eb90c7f14d69083cfb17',1,'derivative(const float *current, float *previous, const float *dt, float *ret, uint8_t dim):&#160;common_math.c']]],
   ['dest_3',['dest',['../classudp__core_1_1UdpClient.html#ab0bede79c5f4cbed9c2cd932a0ace201',1,'udp_core::UdpClient']]],
   ['dim_4',['dim',['../structpd__controller__config__t.html#acd6b0c9d182822b4646f744da608eb78',1,'pd_controller_config_t::dim'],['../structpi__controller__config__t.html#acd6b0c9d182822b4646f744da608eb78',1,'pi_controller_config_t::dim']]],
